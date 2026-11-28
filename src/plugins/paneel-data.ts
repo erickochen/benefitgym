@@ -224,3 +224,16 @@ export async function uploadMedia(bestand: File, alt: string): Promise<Antwoord<
 
 export const indexNowStatus = () =>
 	aanroep<IndexNowStatus>(`/plugins/${ZOEKMACHINES_ID}/status`, { method: "POST", body: "{}" });
+
+// The forms plugin of EmDash, whose admin pages hold the submissions.
+export const FORMULIEREN_ID = "emdash-forms";
+
+export interface Formulier {
+	id: string;
+	name: string;
+	submissionCount: number;
+	lastSubmissionAt: string | null;
+}
+
+export const formulieren = () =>
+	aanroep<{ items: Formulier[] }>(`/plugins/${FORMULIEREN_ID}/forms/list`, { method: "POST", body: "{}" });

@@ -189,6 +189,9 @@
           "type": "text",
           "validation": {
             "maxLength": 140
+          },
+          "options": {
+            "rows": 2
           }
         },
         {
@@ -205,6 +208,9 @@
           "type": "text",
           "validation": {
             "maxLength": 50
+          },
+          "options": {
+            "rows": 2
           }
         },
         {
@@ -221,6 +227,9 @@
           "type": "text",
           "validation": {
             "maxLength": 290
+          },
+          "options": {
+            "rows": 4
           }
         },
         {
@@ -229,6 +238,9 @@
           "type": "text",
           "validation": {
             "maxLength": 70
+          },
+          "options": {
+            "rows": 2
           }
         },
         {
@@ -309,6 +321,9 @@
           "type": "text",
           "validation": {
             "maxLength": 320
+          },
+          "options": {
+            "rows": 4
           }
         },
         {
@@ -338,6 +353,9 @@
           "type": "text",
           "validation": {
             "maxLength": 250
+          },
+          "options": {
+            "rows": 4
           }
         },
         {
@@ -383,6 +401,9 @@
           "type": "text",
           "validation": {
             "maxLength": 250
+          },
+          "options": {
+            "rows": 4
           }
         },
         {
@@ -420,6 +441,9 @@
           "type": "text",
           "validation": {
             "maxLength": 180
+          },
+          "options": {
+            "rows": 3
           }
         },
         {
@@ -457,6 +481,9 @@
           "type": "text",
           "validation": {
             "maxLength": 240
+          },
+          "options": {
+            "rows": 3
           }
         },
         {
@@ -494,6 +521,9 @@
           "type": "text",
           "validation": {
             "maxLength": 300
+          },
+          "options": {
+            "rows": 4
           }
         },
         {
@@ -547,6 +577,9 @@
           "type": "text",
           "validation": {
             "maxLength": 230
+          },
+          "options": {
+            "rows": 3
           }
         },
         {
@@ -568,6 +601,9 @@
           "type": "text",
           "validation": {
             "maxLength": 300
+          },
+          "options": {
+            "rows": 4
           }
         },
         {
@@ -576,6 +612,9 @@
           "type": "text",
           "validation": {
             "maxLength": 380
+          },
+          "options": {
+            "rows": 5
           }
         },
         {
@@ -584,6 +623,9 @@
           "type": "text",
           "validation": {
             "maxLength": 80
+          },
+          "options": {
+            "rows": 2
           }
         },
         {
@@ -600,6 +642,9 @@
           "type": "text",
           "validation": {
             "maxLength": 70
+          },
+          "options": {
+            "rows": 2
           }
         },
         {
@@ -608,6 +653,9 @@
           "type": "text",
           "validation": {
             "maxLength": 70
+          },
+          "options": {
+            "rows": 2
           }
         },
         {
@@ -724,6 +772,9 @@
           "type": "text",
           "validation": {
             "maxLength": 260
+          },
+          "options": {
+            "rows": 4
           }
         },
         {
@@ -740,6 +791,9 @@
           "type": "text",
           "validation": {
             "maxLength": 90
+          },
+          "options": {
+            "rows": 3
           }
         },
         {
@@ -756,6 +810,9 @@
           "type": "text",
           "validation": {
             "maxLength": 150
+          },
+          "options": {
+            "rows": 2
           }
         },
         {
@@ -782,6 +839,9 @@
           "type": "text",
           "validation": {
             "maxLength": 100
+          },
+          "options": {
+            "rows": 2
           }
         },
         {
@@ -846,6 +906,9 @@
           "type": "text",
           "validation": {
             "maxLength": 280
+          },
+          "options": {
+            "rows": 4
           }
         },
         {
@@ -859,6 +922,9 @@
           "type": "text",
           "validation": {
             "maxLength": 110
+          },
+          "options": {
+            "rows": 3
           }
         },
         {
@@ -909,6 +975,9 @@
           "type": "text",
           "validation": {
             "maxLength": 120
+          },
+          "options": {
+            "rows": 2
           }
         },
         {
@@ -941,6 +1010,9 @@
           "type": "text",
           "validation": {
             "maxLength": 150
+          },
+          "options": {
+            "rows": 2
           }
         },
         {
@@ -949,6 +1021,9 @@
           "type": "text",
           "validation": {
             "maxLength": 130
+          },
+          "options": {
+            "rows": 2
           }
         },
         {
@@ -1026,6 +1101,9 @@
           "type": "text",
           "validation": {
             "maxLength": 340
+          },
+          "options": {
+            "rows": 5
           }
         },
         {
@@ -1117,6 +1195,9 @@
           "type": "text",
           "validation": {
             "maxLength": 50
+          },
+          "options": {
+            "rows": 2
           }
         },
         {
@@ -1125,6 +1206,9 @@
           "type": "text",
           "validation": {
             "maxLength": 140
+          },
+          "options": {
+            "rows": 2
           }
         },
         {
@@ -1482,6 +1566,9 @@
           "type": "text",
           "validation": {
             "maxLength": 80
+          },
+          "options": {
+            "rows": 2
           }
         },
         {
@@ -1511,6 +1598,9 @@
           "type": "text",
           "validation": {
             "maxLength": 110
+          },
+          "options": {
+            "rows": 2
           }
         },
         {
@@ -1579,6 +1669,9 @@
           "type": "text",
           "validation": {
             "maxLength": 160
+          },
+          "options": {
+            "rows": 2
           }
         },
         {
@@ -1595,6 +1688,9 @@
           "type": "text",
           "validation": {
             "maxLength": 50
+          },
+          "options": {
+            "rows": 2
           }
         },
         {
@@ -1664,6 +1760,9 @@
           "type": "text",
           "validation": {
             "maxLength": 560
+          },
+          "options": {
+            "rows": 7
           }
         },
         {
@@ -1934,6 +2033,9 @@
           "type": "text",
           "validation": {
             "maxLength": 420
+          },
+          "options": {
+            "rows": 6
           }
         },
         {
@@ -2075,6 +2177,9 @@
           "type": "text",
           "validation": {
             "maxLength": 240
+          },
+          "options": {
+            "rows": 3
           }
         }
       ],
