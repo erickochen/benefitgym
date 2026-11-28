@@ -228,12 +228,20 @@ export const indexNowStatus = () =>
 // The forms plugin of EmDash, whose admin pages hold the submissions.
 export const FORMULIEREN_ID = "emdash-forms";
 
+// The count follows every deletion. The time of the latest submission does not, so the card reads that from the
+// submissions themselves.
 export interface Formulier {
 	id: string;
 	name: string;
 	submissionCount: number;
-	lastSubmissionAt: string | null;
 }
 
 export const formulieren = () =>
 	aanroep<{ items: Formulier[] }>(`/plugins/${FORMULIEREN_ID}/forms/list`, { method: "POST", body: "{}" });
+
+// The list comes newest first, so its first item is the latest submission.
+export const nieuwsteInzending = (formId: string) =>
+	aanroep<{ items: { createdAt: string }[] }>(`/plugins/${FORMULIEREN_ID}/submissions/list`, {
+		method: "POST",
+		body: JSON.stringify({ formId, limit: 1 }),
+	});
