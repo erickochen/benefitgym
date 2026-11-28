@@ -81,8 +81,12 @@ export default defineConfig({
 			migrations: { runtime: "check", dev: "auto" },
 			// Public HTML is the same for everyone; an editor gets an Edit button that opens the page fresh.
 			toolbar: "client",
-			// The language picker offers Dutch plus the English fallback instead of every language EmDash ships.
-			admin: { locales: ["nl"] },
+			admin: {
+				// The language picker offers Dutch plus the English fallback instead of every language EmDash ships.
+				locales: ["nl"],
+				// The site has no comments, sections or bylines and imports nothing, so the sidebar leaves them out.
+				hiddenNavItems: ["comments", "sections", "bylines", "import"],
+			},
 			sandboxRunner: sandbox(),
 			// The dashboard widgets follow this order, so the pages come first.
 			plugins: [

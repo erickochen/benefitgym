@@ -1,7 +1,7 @@
-// The dashboard cards of the site: the frequent tasks, what is saved but not on the site yet plus every page in one
-// table. The cards borrow the classes of the admin's own lists.
-import { type ComponentType } from "react";
-import { ADMIN, bewerkPad, useLading } from "./paneel-data";
+// The dashboard cards of the site: the frequent tasks, the form submissions, what is saved but not on the site yet plus
+// every page in one table. The cards borrow the classes of the admin's own lists.
+import { type ComponentType, useEffect, useState } from "react";
+import { ADMIN, bewerkPad, FORMULIEREN_ID, formulieren, FOUT, type Formulier, useLading } from "./paneel-data";
 import {
 	BADGE,
 	BLAUW,
@@ -55,6 +55,9 @@ const DIT_JAAR = new Intl.DateTimeFormat("nl-NL", {
 });
 const EERDER = new Intl.DateTimeFormat("nl-NL", { day: "numeric", month: "short", year: "numeric" });
 const KOPPEN = ["Pagina", "Status", "Gewijzigd", "Vindbaarheid", "Site"];
+// The submissions page of the forms plugin opens on the form with the newest submission and has a picker for the rest.
+const INZENDINGEN = `${ADMIN}/plugins/${FORMULIEREN_ID}/submissions`;
+const FORMULIER_KOPPEN = ["Formulier", "Inzendingen", "Laatste"];
 
 // The rules of the panel that a label cannot carry, under the buttons, in the order the owner meets them.
 const REGELS = [
@@ -145,6 +148,63 @@ function SnelDoen() {
 					{regel}
 				</p>
 			))}
+		</div>
+	);
+}
+
+// Newest submission first; a form without one goes last, by name.
+function opLaatste(a: Formulier, b: Formulier): number {
+	if (a.lastSubmissionAt && b.lastSubmissionAt) return b.lastSubmissionAt.localeCompare(a.lastSubmissionAt);
+	if (a.lastSubmissionAt || b.lastSubmissionAt) return a.lastSubmissionAt ? -1 : 1;
+	return a.name.localeCompare(b.name, "nl");
+}
+
+// Every form with its count plus the time of its newest submission, and the way to the submissions themselves.
+function Inzendingen() {
+	const [staat, setStaat] = useState<{ lijst: Formulier[] | null; fout: string | null }>({ lijst: null, fout: null });
+	useEffect(() => {
+		let actief = true;
+		formulieren().then((r) => {
+			if (!actief) return;
+			setStaat(r.ok ? { lijst: r.data.items, fout: null } : { lijst: null, fout: r.vanServer ? r.melding : FOUT });
+		});
+		return () => {
+			actief = false;
+		};
+	}, []);
+	if (staat.fout) return <p className={MELDING}>{staat.fout}</p>;
+	if (!staat.lijst) return <p className={MELDING}>Laden…</p>;
+	if (!staat.lijst.length) return <p className={MELDING}>Er staan nog geen formulieren op de site.</p>;
+	return (
+		<div className="space-y-2">
+			<div className="rounded-md border bg-kumo-base overflow-x-auto">
+				<table className="w-full">
+					<thead>
+						<tr className="border-b bg-kumo-tint/50">
+							{FORMULIER_KOPPEN.map((kop) => (
+								<th key={kop} scope="col" className={KOP}>
+									{kop}
+								</th>
+							))}
+						</tr>
+					</thead>
+					<tbody className="divide-y divide-kumo-line">
+						{[...staat.lijst].sort(opLaatste).map((f) => (
+							<tr key={f.id}>
+								<td className={CEL}>{f.name}</td>
+								<td className={DATUM}>{f.submissionCount}</td>
+								<td className={DATUM}>{f.lastSubmissionAt ? <bdi>{wanneer(f.lastSubmissionAt)}</bdi> : "Nog geen"}</td>
+							</tr>
+						))}
+					</tbody>
+				</table>
+			</div>
+			<div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+				<a href={INZENDINGEN} className={KNOP}>
+					Inzendingen lezen
+				</a>
+			</div>
+			<p className={REGEL}>Daar kies je bovenaan het formulier.</p>
 		</div>
 	);
 }
@@ -269,7 +329,12 @@ function Paginas() {
 	);
 }
 
-export const widgets: Record<string, ComponentType> = { snel: SnelDoen, concepten: NogNietOpDeSite, paginas: Paginas };
+export const widgets: Record<string, ComponentType> = {
+	snel: SnelDoen,
+	inzendingen: Inzendingen,
+	concepten: NogNietOpDeSite,
+	paginas: Paginas,
+};
 // The field widgets of the plugin; a schema field names one as "<plugin id>:<name>".
 export const fields: Record<string, ComponentType<Veld>> = { uitleg: Uitleg };
 // The admin pages of the plugin, keyed by the path dashboard.ts declares.
