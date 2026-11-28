@@ -1,7 +1,16 @@
 // The dashboard cards of the site: the frequent tasks, the form submissions, what is saved but not on the site yet plus
 // every page in one table. The cards borrow the classes of the admin's own lists.
 import { type ComponentType, useEffect, useState } from "react";
-import { ADMIN, bewerkPad, FORMULIEREN_ID, formulieren, FOUT, type Formulier, useLading } from "./paneel-data";
+import {
+	ADMIN,
+	bewerkPad,
+	FORMULIEREN_ID,
+	formulieren,
+	FOUT,
+	type Antwoord,
+	nieuwsteInzending,
+	useLading,
+} from "./paneel-data";
 import {
 	BADGE,
 	BLAUW,
@@ -152,22 +161,50 @@ function SnelDoen() {
 	);
 }
 
-// Newest submission first; a form without one goes last, by name.
-function opLaatste(a: Formulier, b: Formulier): number {
-	if (a.lastSubmissionAt && b.lastSubmissionAt) return b.lastSubmissionAt.localeCompare(a.lastSubmissionAt);
-	if (a.lastSubmissionAt || b.lastSubmissionAt) return a.lastSubmissionAt ? -1 : 1;
-	return a.name.localeCompare(b.name, "nl");
+interface FormulierRij {
+	id: string;
+	naam: string;
+	aantal: number;
+	laatste: string | null;
 }
 
-// Every form with its count plus the time of its newest submission, and the way to the submissions themselves.
+// Newest submission first; a form without one goes last, by name.
+function opLaatste(a: FormulierRij, b: FormulierRij): number {
+	if (a.laatste && b.laatste) return b.laatste.localeCompare(a.laatste);
+	if (a.laatste || b.laatste) return a.laatste ? -1 : 1;
+	return a.naam.localeCompare(b.naam, "nl");
+}
+
+const melding = (r: Extract<Antwoord<unknown>, { ok: false }>) => (r.vanServer ? r.melding : FOUT);
+
+// Every form with its count, plus the time of its latest submission for a form that has one.
+async function laadFormulieren(): Promise<{ lijst: FormulierRij[] | null; fout: string | null }> {
+	const r = await formulieren();
+	if (!r.ok) return { lijst: null, fout: melding(r) };
+	const rijen = await Promise.all(
+		r.data.items.map(async (f) => {
+			const rij: FormulierRij = { id: f.id, naam: f.name, aantal: f.submissionCount, laatste: null };
+			if (!f.submissionCount) return rij;
+			const nieuwste = await nieuwsteInzending(f.id);
+			if (!nieuwste.ok) throw new Error(melding(nieuwste));
+			return { ...rij, laatste: nieuwste.data.items[0]?.createdAt ?? null };
+		}),
+	).catch((e: unknown) => (e instanceof Error ? e.message : FOUT));
+	return typeof rijen === "string" ? { lijst: null, fout: rijen } : { lijst: rijen.sort(opLaatste), fout: null };
+}
+
+// Every form with its count plus the time of its latest submission, and the way to the submissions themselves.
 function Inzendingen() {
-	const [staat, setStaat] = useState<{ lijst: Formulier[] | null; fout: string | null }>({ lijst: null, fout: null });
+	const [staat, setStaat] = useState<{ lijst: FormulierRij[] | null; fout: string | null }>({
+		lijst: null,
+		fout: null,
+	});
 	useEffect(() => {
 		let actief = true;
-		formulieren().then((r) => {
-			if (!actief) return;
-			setStaat(r.ok ? { lijst: r.data.items, fout: null } : { lijst: null, fout: r.vanServer ? r.melding : FOUT });
-		});
+		// An answer of an unexpected shape shows the general message instead of loading forever.
+		laadFormulieren()
+			.catch(() => ({ lijst: null, fout: FOUT }))
+			.then((s) => actief && setStaat(s));
 		return () => {
 			actief = false;
 		};
@@ -189,11 +226,11 @@ function Inzendingen() {
 						</tr>
 					</thead>
 					<tbody className="divide-y divide-kumo-line">
-						{[...staat.lijst].sort(opLaatste).map((f) => (
+						{staat.lijst.map((f) => (
 							<tr key={f.id}>
-								<td className={CEL}>{f.name}</td>
-								<td className={DATUM}>{f.submissionCount}</td>
-								<td className={DATUM}>{f.lastSubmissionAt ? <bdi>{wanneer(f.lastSubmissionAt)}</bdi> : "Nog geen"}</td>
+								<td className={CEL}>{f.naam}</td>
+								<td className={DATUM}>{f.aantal}</td>
+								<td className={DATUM}>{f.laatste ? <bdi>{wanneer(f.laatste)}</bdi> : "Geen"}</td>
 							</tr>
 						))}
 					</tbody>
