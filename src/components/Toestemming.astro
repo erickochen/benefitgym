@@ -1,0 +1,129 @@
+---
+// The cookie banner in two layers. The first carries the text from widget area Cookies plus refusing and accepting
+// as two buttons of one look. Zelf kiezen opens the second layer with a row per category plus a button to save it.
+// It stands in every page and shows by the state the head script puts on the html element.
+import { sanitizeHref } from "emdash";
+import { type FooterLayout, type FormulierLayout, knopStijl, linkStijl, maat, stipStijl } from "../layout";
+import footer from "../layout/algemeen/footer.json";
+import formulier from "../layout/algemeen/formulier.json";
+import { linkVan, type PtBlok, type Span } from "../tekstblok";
+import { COOKIES } from "../teksten";
+import { CATEGORIEEN, type Melding } from "../toestemming";
+import Beeld from "./Beeld.astro";
+
+interface Props {
+	melding: Melding;
+	staticUrl: string;
+	/** The container script, which the banner loads once a category is on. */
+	gtm: string;
+}
+
+const { melding, staticUrl, gtm } = Astro.props;
+const v = formulier as FormulierLayout;
+const f = footer as FooterLayout;
+const link = linkStijl(v);
+const hrefVan = (blok: PtBlok, span: Span) => {
+	const href = linkVan(blok, span);
+	return href ? sanitizeHref(href) : undefined;
+};
+// A category shows its widget as one line of text.
+const regelVan = (blokken: PtBlok[]) =>
+	blokken.map((blok) => (blok.children ?? []).map((s) => s.text ?? "").join("")).join(" ");
+const vars = {
+	"--t-achtergrond": f.achtergrond,
+	"--t-gat": maat(v.gat),
+	"--t-tekst-gat": maat(v.labelGat),
+	"--t-rij-gat": maat(v.tegelGat),
+	"--t-rij-binnen": maat(v.tegel.gat),
+	"--t-naast": maat(v.naast),
+	"--t-knop": maat(v.knop.w),
+	"--t-knop-h": maat(v.knop.h),
+	"--t-knop-rand": maat(v.tegel.gat),
+};
+const stijl = Object.entries(vars)
+	.map(([naam, waarde]) => `${naam}:${waarde}`)
+	.join(";");
+---
+
+<div id="toestemming" class="toestemming" data-gtm={gtm} style={stijl}>
+	<section class="toestemming-vak formulier" aria-labelledby="toestemming-kop">
+		<div class="toestemming-rol">
+			<h2 id="toestemming-kop" class={`s-${v.dag}`} tabindex="-1">
+				{COOKIES.kop}
+			</h2>
+			{melding.uitleg.map((blok) => (
+				<p class={`s-${v.klein}`}>
+					{(blok.children ?? []).map((span) => {
+						const href = hrefVan(blok, span);
+						return href ? (
+							<a class="formulier-link" href={href} style={link}>
+								{span.text}
+							</a>
+						) : (
+							span.text
+						);
+					})}
+				</p>
+			))}
+			<div id="toestemming-keuze" class="toestemming-keuze" hidden>
+				{CATEGORIEEN.map((categorie) => (
+					<label class="toestemming-rij">
+						<input
+							type="checkbox"
+							class="formulier-stip vinkje"
+							style={stipStijl(v)}
+							name={categorie}
+							aria-labelledby={`toestemming-${categorie}`}
+							aria-describedby={`toestemming-${categorie}-uitleg`}
+						/>
+						<span>
+							<span id={`toestemming-${categorie}`} class={`s-${v.dag}`}>
+								{COOKIES[categorie]}
+							</span>{" "}
+							<span id={`toestemming-${categorie}-uitleg`} class={`s-${v.zacht}`}>
+								{regelVan(melding[categorie])}
+							</span>
+						</span>
+					</label>
+				))}
+				<button type="button" class="formulier-knop" style={knopStijl(v)} data-keuze="opslaan">
+					<Beeld beeld={v.knop.beeld} staticUrl={staticUrl} loading="lazy" />
+					<span class={`formulier-knop-tekst s-${v.knop.stijl}`}>{COOKIES.opslaan}</span>
+				</button>
+			</div>
+		</div>
+		<div class="toestemming-knoppen">
+			{/* Refusing comes first and looks the same as accepting. */}
+			{(
+				[
+					["weigeren", COOKIES.weigeren],
+					["accepteren", COOKIES.accepteren],
+				] as const
+			).map(([keuze, tekst]) => (
+				<button type="button" class="formulier-knop" style={knopStijl(v)} data-keuze={keuze}>
+					<Beeld beeld={v.knop.beeld} staticUrl={staticUrl} loading="lazy" />
+					<span class={`formulier-knop-tekst s-${v.knop.stijl}`}>{tekst}</span>
+				</button>
+			))}
+			<button
+				type="button"
+				class={`toestemming-kiezen formulier-link s-${v.klein}`}
+				style={link}
+				aria-expanded="false"
+				aria-controls="toestemming-keuze"
+			>
+				{COOKIES.kiezen}
+			</button>
+		</div>
+	</section>
+</div>
+{/* Outside the banner, so a screen reader still hears it once the banner hides. */}
+<p id="toestemming-status" class="verborgen" role="status"></p>
+
+<script>
+	import { zetToestemming } from "../scripts/toestemming";
+	import { COOKIES } from "../teksten";
+
+	const vak = document.getElementById("toestemming");
+	if (vak) zetToestemming(vak, document.getElementById("toestemming-status"), { bewaard: COOKIES.bewaard });
+</script>

@@ -2,7 +2,7 @@
 // One part of a form: a pair of half fields, one field with its label or a choice as tiles. A radio field named
 // datum or groep takes its tiles from a collection; any other choice takes them from its own options.
 import { DATUM, GROEP, type Veld } from "../formulier";
-import { type FormulierLayout, maat, type VeldVak } from "../layout";
+import { type FormulierLayout, maat, stipStijl, tegelStijl, type VeldVak } from "../layout";
 import data from "../layout/algemeen/formulier.json";
 import type { DatumTegel, GroepTegel } from "../tegels";
 import { FORMULIER } from "../teksten";
@@ -33,10 +33,8 @@ const v = data as FormulierLayout;
 // The border color goes through a variable, so a field with a message can turn it orange.
 const vak = (doos: VeldVak & { h?: number }) =>
 	`${doos.h ? `height:${maat(doos.h)};` : ""}padding:${doos.padding.map(maat).join(" ")};border:${maat(doos.rand)} solid var(--veld-rand, ${doos.randKleur});border-radius:${maat(doos.radius)};background:${doos.vulling}`;
-// A tile and its dot take their border plus fill as variables, so a chosen or focused state can replace them.
-const tegel = (hoogte: number) =>
-	`min-height:${maat(hoogte)};gap:${maat(v.tegel.gat)};padding:${v.tegel.padding.map(maat).join(" ")};border-radius:${maat(v.tegel.radius)};--rand:${maat(v.tegel.rand)} solid ${v.tegel.randKleur};--vulling:${v.tegel.vulling}`;
-const stip = `width:${maat(v.tegel.stip.w)};height:${maat(v.tegel.stip.w)};--rand:${maat(v.tegel.stip.rand)} solid ${v.tegel.stip.kleur}`;
+const tegel = (hoogte: number) => tegelStijl(v, hoogte);
+const stip = stipStijl(v);
 const gat = (waarde: number) => `gap:${maat(waarde)}`;
 const kop = `margin-bottom:${maat(v.labelGat)}`;
 // A help text under a choice keeps the distance a label keeps from its field.

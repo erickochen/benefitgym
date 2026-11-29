@@ -101,6 +101,15 @@
 	margin: calc(var(--f-onder-boven) * var(--s)) 0 0 calc(var(--f-onder-x) * var(--s));
 }
 
+/* The button that opens the cookie banner again, drawn as the links beside it. */
+.footer-knop {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: none;
+	cursor: pointer;
+}
+
 /* The narrow footer of the column, on the breakpoints of the measured page. Its measures come per breakpoint as
 --t-fk-* plus --p-fk-*; the rules below read the ones that apply. */
 @media (min-width: 810px) and (max-width: 1241.98px) {
@@ -202,7 +211,8 @@ the left edge of its column like the rest. */
 		padding: var(--fk-onder);
 	}
 
-	.met-kolom .footer-onder > a {
+	.met-kolom .footer-onder > a,
+	.met-kolom .footer-onder > .footer-knop {
 		display: flex;
 		align-items: center;
 		height: var(--fk-onder-link);

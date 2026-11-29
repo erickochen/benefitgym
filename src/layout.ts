@@ -331,6 +331,18 @@ export function maat(waarde: number | string): string {
 			: waarde;
 }
 
+// A tile plus its dot take their border plus fill as variables, so a chosen or focused state can replace them.
+export const tegelStijl = (v: FormulierLayout, hoogte: number) =>
+	`min-height:${maat(hoogte)};gap:${maat(v.tegel.gat)};padding:${v.tegel.padding.map(maat).join(" ")};border-radius:${maat(v.tegel.radius)};--rand:${maat(v.tegel.rand)} solid ${v.tegel.randKleur};--vulling:${v.tegel.vulling}`;
+export const stipStijl = (v: FormulierLayout) =>
+	`width:${maat(v.tegel.stip.w)};height:${maat(v.tegel.stip.w)};--rand:${maat(v.tegel.stip.rand)} solid ${v.tegel.stip.kleur}`;
+// The text styles also set the fill color, which a link would inherit from the line around it.
+export const linkStijl = (v: FormulierLayout) =>
+	`color:${v.link.kleur};-webkit-text-fill-color:${v.link.kleur};text-decoration-color:${v.link.streep};text-decoration-thickness:${maat(v.link.dikte)};text-underline-offset:${maat(v.link.afstand)}`;
+// The width goes as a custom property, so the column can stretch the button.
+export const knopStijl = (v: FormulierLayout) =>
+	`--knop-w:${maat(v.knop.w)};height:${maat(v.knop.h)};border-radius:${maat(v.knop.radius)};box-shadow:${v.knop.schaduw}`;
+
 export interface Layout {
 	breedte: number;
 	hoogte: number;

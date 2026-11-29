@@ -3,7 +3,7 @@
 // the choice: room points to the planner, a full or another group asks for the fields of the waiting list.
 import { getEmDashCollection, sanitizeHref } from "emdash";
 import { DATUM, definitieVan, GROEP, ROUTE, type Veld } from "../formulier";
-import { type FormulierLayout, maat } from "../layout";
+import { type FormulierLayout, knopStijl, linkStijl, maat } from "../layout";
 import data from "../layout/algemeen/formulier.json";
 import { cursusData, datumTegels, groepTegel } from "../tegels";
 import { linkVan, type PtBlok, type Span } from "../tekstblok";
@@ -53,14 +53,12 @@ const groep = sport ? velden.findIndex((veld) => veld.type === "radio" && veld.n
 const voor = delen(groep < 0 ? velden : velden.slice(0, groep + 1));
 const na = groep < 0 ? [] : delen(velden.slice(groep + 1));
 const gat = (waarde: number) => `gap:${maat(waarde)}`;
-// The text styles also set the fill color, which a link would inherit from the line around it.
-const link = `color:${v.link.kleur};-webkit-text-fill-color:${v.link.kleur};text-decoration-color:${v.link.streep};text-decoration-thickness:${maat(v.link.dikte)};text-underline-offset:${maat(v.link.afstand)}`;
+const link = linkStijl(v);
 const hrefVan = (blok: PtBlok, span: Span) => {
 	const href = linkVan(blok, span);
 	return href ? sanitizeHref(href) : undefined;
 };
-// The width goes as a custom property, so the column can stretch the button.
-const knop = `--knop-w:${maat(v.knop.w)};height:${maat(v.knop.h)};border-radius:${maat(v.knop.radius)};box-shadow:${v.knop.schaduw}`;
+const knop = knopStijl(v);
 const deelProps = { slug, datums, groepen, sport, geenData };
 // The padding of a field runs top, right, bottom, left; a message under it starts at the right one, less its line.
 const RECHTS = 1;

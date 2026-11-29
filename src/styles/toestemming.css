@@ -1,0 +1,164 @@
+/* The cookie banner: a dark band over the foot of the window, as wide as the page column, with the text, the check
+   boxes plus the buttons of the forms. It is no part of the drawn page, so its scale stays 1px on every width. */
+.toestemming {
+	--s: 1px;
+	/* Above the bar, its panels plus the back button, whose highest layer is 200. */
+	--t-z: 300;
+	/* The room of the built sections: 84 beside the content on desktop, 48 on tablet plus 24 on the phone, 64 between
+	   their two columns. Above and below the band keeps 24 on every width. */
+	--t-boven: calc(24 * var(--s));
+	--t-zij: calc(84 * var(--s));
+	--t-kolommen: calc(64 * var(--s));
+	position: fixed;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	z-index: var(--t-z);
+	display: none;
+	max-width: var(--cap);
+	margin-inline: auto;
+}
+
+:root[data-toestemming="vraag"] .toestemming,
+:root[data-toestemming="open"] .toestemming {
+	display: block;
+}
+
+/* The band scrolls when the window is shorter than it; refusing plus accepting stay in sight beside or below the text. */
+.toestemming-vak {
+	--t-onder: calc(var(--t-boven) + env(safe-area-inset-bottom, 0px));
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	align-items: center;
+	gap: var(--t-gat) var(--t-kolommen);
+	box-sizing: border-box;
+	max-height: 100vh;
+	max-height: 100dvh;
+	padding: var(--t-boven) var(--t-zij) var(--t-onder);
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	border-top: var(--focus-dik) solid var(--focus);
+	background: var(--t-achtergrond);
+}
+
+.toestemming-rol {
+	display: flex;
+	flex-direction: column;
+	gap: var(--t-tekst-gat);
+}
+
+.toestemming-rol > h2 {
+	margin: 0;
+}
+
+/* The heading takes the focus when the footer button opens the banner, with the ring of the planner link. */
+.toestemming-rol > h2:focus-visible,
+.toestemming-rij > .formulier-stip:focus-visible {
+	outline: var(--focus-dik) solid var(--focus);
+	outline-offset: var(--planner-ring-afstand);
+}
+
+/* The second layer: a row per category with its box, then the button that saves the boxes. */
+.toestemming-keuze {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: var(--t-rij-gat);
+	margin-top: var(--t-tekst-gat);
+}
+
+.toestemming-keuze[hidden] {
+	display: none;
+}
+
+.toestemming-rij {
+	display: flex;
+	align-items: flex-start;
+	gap: var(--t-rij-binnen);
+	cursor: pointer;
+}
+
+/* A ticked box turns into the orange of a chosen tile with its dark dot, since the band behind it stays dark. */
+.toestemming-rij > .formulier-stip:checked {
+	border-color: transparent;
+	background:
+		radial-gradient(circle, var(--pil-letter) var(--stip-kern), transparent calc(var(--stip-kern) + 1px)),
+		linear-gradient(90deg, var(--pil-links), var(--pil-rechts));
+}
+
+.toestemming-keuze > .formulier-knop {
+	margin-top: var(--t-tekst-gat);
+}
+
+/* Refusing plus accepting as two buttons of one size, the link to the second layer beside them. */
+.toestemming-knoppen {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--t-rij-gat) var(--t-naast);
+}
+
+.toestemming .formulier-knop {
+	box-sizing: border-box;
+	width: var(--t-knop);
+}
+
+.toestemming-kiezen {
+	display: inline-flex;
+	align-items: center;
+	min-height: var(--t-knop-h);
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: none;
+	cursor: pointer;
+}
+
+/* In the column the buttons follow the text. */
+@media (max-width: 1241.98px) {
+	.toestemming {
+		--t-zij: calc(48 * var(--s));
+	}
+
+	/* The buttons stick to the foot of the band, so the text scrolls under them when the window is short. */
+	.toestemming-vak {
+		display: block;
+		padding-bottom: 0;
+	}
+
+	.toestemming-knoppen {
+		position: sticky;
+		bottom: 0;
+		padding: var(--t-gat) 0 var(--t-onder);
+		background: var(--t-achtergrond);
+	}
+}
+
+/* On the phone refusing plus accepting share a row as long as both labels fit, else each takes a row; the link
+   follows on its own row. */
+@media (max-width: 809.98px) {
+	.toestemming {
+		--t-zij: calc(24 * var(--s));
+	}
+
+	.toestemming-knoppen {
+		column-gap: var(--t-rij-gat);
+	}
+
+	.toestemming-knoppen > .formulier-knop {
+		flex: 1 1 0;
+		min-width: max-content;
+		width: auto;
+		padding-inline: var(--t-knop-rand);
+	}
+
+	.toestemming-kiezen {
+		flex-basis: 100%;
+	}
+}
+
+@media print {
+	:root[data-toestemming] .toestemming {
+		display: none;
+	}
+}

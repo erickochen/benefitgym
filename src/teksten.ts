@@ -70,6 +70,20 @@ export const FORMULIER = {
 	mis: "Er ging iets mis",
 };
 
+// The cookie banner: its heading, the two categories, the buttons of both layers, the button in the footer plus what a
+// screen reader hears after a choice.
+export const COOKIES = {
+	kop: "Cookies",
+	statistieken: "Statistieken",
+	marketing: "Marketing",
+	weigeren: "Alles weigeren",
+	accepteren: "Alles accepteren",
+	kiezen: "Zelf kiezen",
+	opslaan: "Keuze opslaan",
+	footer: "Cookies",
+	bewaard: "Je keuze is opgeslagen.",
+};
+
 // The message under a field the browser refuses, by the name of the field in the panel.
 export const MELDINGEN: Record<string, string> = {
 	naam: "Vul je naam in.",
