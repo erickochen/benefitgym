@@ -15,6 +15,8 @@ One Worker serves the site, the admin at `/_emdash/admin` and its API. Content l
 
 A page is a stack of sections. Most are a fixed drawing with the fields on top, placed by the layout file of the page. On narrow screens the fields flow as one column. Fonts and drawings come from a separate host in `STATIC_URL`. Pages are cached at the edge and purged on publish.
 
+The cookie banner plus Google Tag Manager run once the list Gegevens holds a container ID and widget area Cookies holds the text of the banner. Every consent signal starts denied. Tag Manager only loads after a visitor allows statistics or marketing, on the page where that happens and on every page after it. Without an ID a page carries neither.
+
 ## What does what
 
 | Path | Role |
@@ -23,7 +25,8 @@ A page is a stack of sections. Most are a fixed drawing with the fields on top, 
 | `wrangler.jsonc` | Worker, bindings and domain |
 | `seed/seed.json` | Content model, no content |
 | `src/pages/` | Routes, with llms.txt and the key file of IndexNow |
-| `src/components/` | Sections, fields, menu, footer, FAQ, reviews and forms |
+| `src/components/` | Sections, fields, menu, footer, FAQ, reviews, forms and the cookie banner |
+| `src/toestemming.ts` | The rules of the cookie banner and Consent Mode |
 | `src/layout/` | Generated: place, size and style of every field per page |
 | `src/styles/` | Page scale and styles, with generated text styles in `tekst.css` |
 | `src/scripts/` | Browser scripts, one per interactive part |

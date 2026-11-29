@@ -20,6 +20,7 @@ export interface GegevensData {
 	lengtegraad?: number;
 	kaartlink?: string;
 	llms_inleiding?: string;
+	tag_manager?: string;
 }
 
 // The country code a number typed the Dutch way, with its trunk zero, belongs to.

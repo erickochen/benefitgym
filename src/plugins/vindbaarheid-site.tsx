@@ -1,7 +1,8 @@
-// The block under the table: the details of the gym from Gegevens, the choices for search engines plus AI from the
-// settings and the state of IndexNow. Gegevens is read on opening and after each save, so a save over a change in its
-// form is refused.
+// The block under the table: the details of the gym plus the container ID of Tag Manager from Gegevens, the choices for
+// search engines plus AI from the settings and the state of IndexNow. Gegevens is read on opening and after each save,
+// so a save over a change in its form is refused.
 import { useEffect, useState, type ReactNode } from "react";
+import { normaliseerTagManager, tagManagerId } from "../toestemming";
 import { Beeldkiezer, padVan } from "./beeldkiezer";
 import { KnopPrimair } from "./knop-primair";
 import {
@@ -24,6 +25,7 @@ const GEGEVENS = "gegevens";
 const NAAM = "naam";
 const UITLEG = "llms_inleiding";
 const UITLEG_REGELS = 3;
+const TAG_MANAGER = "tag_manager";
 const PUBLIEK = "published";
 const DATUM = new Intl.DateTimeFormat("nl-NL", { day: "numeric", month: "short", year: "numeric" });
 const TIJD = new Intl.DateTimeFormat("nl-NL", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
@@ -47,6 +49,12 @@ export const T = {
 	bing: "Code van Bing Webmaster Tools",
 	nietAangemeld: "Nog niet aangemeld",
 	codesZin: "Krijg je bij het aanmelden van de site daar. Leeg laten als dat niet speelt.",
+	tagManager: "Container-ID van Google Tag Manager",
+	tagManagerUit: "Staat uit",
+	tagManagerZin:
+		"Met een ID vraagt de site bezoekers om toestemming voor cookies en laadt hij Tag Manager pas na een ja. Leeg zet je allebei uit. " +
+		"De tekst van de cookiemelding pas je aan onder Widgets, Cookies.",
+	tagManagerFout: "Een container-ID begint met GTM-, gevolgd door letters en cijfers, zoals GTM-AB12CDE3.",
 	opslaan: "Opslaan en op de site zetten",
 	gewijzigd: (datum: string) => `Laatst gewijzigd ${datum}`,
 	bewaard: "Opgeslagen: de gegevens van de gym en de keuzes staan op de site.",
@@ -122,7 +130,7 @@ function Blok({
 	instellingen: Instellingen;
 	onBewaard: () => void;
 }) {
-	const slugs = [...RIJEN.flat(), UITLEG].filter((s) => s in c.fields);
+	const slugs = [...RIJEN.flat(), UITLEG, TAG_MANAGER].filter((s) => s in c.fields);
 	const [melding, setMelding] = useState<ReactNode>(null);
 	const [gegevens, setGegevens] = useState<Gegevens | null>(null);
 	const [data, setData] = useState<Record<string, unknown>>({});
@@ -154,11 +162,15 @@ function Blok({
 
 	async function opslaan() {
 		if (!gegevens) return;
-		const gewijzigd = wijzigingen(gegevens.begin, data);
-		const wens = seoWens(beginKeuzes, keuzes);
-		setBezig(true);
 		setFout(null);
 		setMelding(null);
+		// The container ID goes in as Tag Manager hands it out; anything else the field would refuse.
+		const metId = TAG_MANAGER in c.fields ? { ...data, [TAG_MANAGER]: normaliseerTagManager(data[TAG_MANAGER]) } : data;
+		if (metId[TAG_MANAGER] && !tagManagerId(metId[TAG_MANAGER])) return setFout(T.tagManagerFout);
+		setData(metId);
+		const gewijzigd = wijzigingen(gegevens.begin, metId);
+		const wens = seoWens(beginKeuzes, keuzes);
+		setBezig(true);
 		const concept = gegevens.concept;
 		if (Object.keys(gewijzigd).length) {
 			const r = await bewaar(GEGEVENS, item.id, { _rev: gegevens.rev, data: gewijzigd });
@@ -297,6 +309,20 @@ function Blok({
 					<p id="vind-site-codes" className="text-xs text-kumo-subtle">
 						{T.codesZin}
 					</p>
+					{TAG_MANAGER in c.fields && (
+						<Veld id="vind-site-gtm" label={T.tagManager} zin={T.tagManagerZin}>
+							<input
+								id="vind-site-gtm"
+								className={`${INVOER} w-full`}
+								placeholder={T.tagManagerUit}
+								maxLength={maxLengte(c.fields[TAG_MANAGER])}
+								value={typeof data[TAG_MANAGER] === "string" ? (data[TAG_MANAGER] as string) : ""}
+								aria-describedby="vind-site-gtm-zin"
+								aria-invalid={fout === T.tagManagerFout}
+								onChange={(e) => setData({ ...data, [TAG_MANAGER]: e.target.value })}
+							/>
+						</Veld>
+					)}
 					{status && (
 						<p className="rounded-md border border-kumo-line bg-kumo-base px-4 py-3 text-sm text-kumo-subtle">
 							{bingRegel(status)}

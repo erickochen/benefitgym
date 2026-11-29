@@ -2181,6 +2181,15 @@
           "options": {
             "rows": 3
           }
+        },
+        {
+          "slug": "tag_manager",
+          "label": "Container-ID van Google Tag Manager",
+          "type": "string",
+          "validation": {
+            "maxLength": 20,
+            "pattern": "^(GTM-[A-Z0-9]+)?$"
+          }
         }
       ],
       "icon": "map-pin",

@@ -386,6 +386,7 @@ export interface Gegeven {
   lengtegraad?: number;
   kaartlink?: string;
   llms_inleiding?: string;
+  tag_manager?: string;
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;

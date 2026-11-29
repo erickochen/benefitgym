@@ -14,7 +14,7 @@ import { type FooterLayout, perStand, pixels } from "../layout";
 import data from "../layout/algemeen/footer.json";
 import { relVan } from "../links";
 import { linkVan, type PtBlok, tekstVan } from "../tekstblok";
-import { COPYRIGHT, KOLOM_TEKEN, SCHEIDING, SITE_NAME, SOCIAAL, SOCIAAL_KOP } from "../teksten";
+import { COOKIES, COPYRIGHT, KOLOM_TEKEN, SCHEIDING, SITE_NAME, SOCIAAL, SOCIAAL_KOP } from "../teksten";
 import Beeld from "./Beeld.astro";
 
 interface Props {
@@ -24,9 +24,11 @@ interface Props {
 	staticUrl: string;
 	/** Distance from the bottom of the page in design units; without it the footer follows the page. */
 	onder?: number;
+	/** The cookie banner runs, so the bottom line carries the button that opens it again. */
+	toestemming?: boolean;
 }
 
-const { items, settings, staticUrl, onder } = Astro.props;
+const { items, settings, staticUrl, onder, toestemming } = Astro.props;
 const f = data as FooterLayout;
 const [juridisch, adres, gegevens] = await Promise.all([
 	getMenuWithCacheHint("juridisch"),
@@ -67,9 +69,11 @@ function ditJaar(timeZone: string | undefined) {
 	}
 }
 const jaar = ditJaar(settings.timezone);
+// The button of the cookie banner follows the legal links.
 const onderregel = [
 	{ tekst: SITE_NAME, href: undefined },
 	...(juridisch.data?.items ?? []).map((item) => ({ tekst: item.label, href: item.url })),
+	...(toestemming ? [{ tekst: COOKIES.footer, href: undefined, knop: true }] : []),
 	{ tekst: `${COPYRIGHT} ${jaar}`, href: undefined },
 ];
 
@@ -165,7 +169,17 @@ const kolomVars = f.smal
 		{onderregel.map((deel, i) => (
 			<Fragment>
 				{i > 0 && <span class={`s-${f.stijlen.klein}`}>{SCHEIDING}</span>}
-				{deel.href ? (
+				{"knop" in deel ? (
+					<button
+						type="button"
+						class={`footer-knop link s-${f.stijlen.klein}`}
+						aria-controls="toestemming"
+						aria-expanded="false"
+						data-toestemming-open
+					>
+						{deel.tekst}
+					</button>
+				) : deel.href ? (
 					<a class={`link s-${f.stijlen.klein}`} href={deel.href}>
 						{deel.tekst}
 					</a>
