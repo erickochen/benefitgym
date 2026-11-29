@@ -1,0 +1,36 @@
+---
+// One entry in the bands of a section: a band, or a group of bands. Above 1242 the blocks of a group stand in flow
+// inside the box they measured, held at its top, middle or bottom; in the column the group takes no box. The band of
+// an optional text stays out while that text is empty.
+import { type Band as BandData, type Entry, type Laden, groepVars, waarde } from "../layout";
+import Band from "./Band.astro";
+
+interface Props {
+	band: BandData;
+	// The section the band lies in, which names the ids of its blocks.
+	naam: string;
+	entry: Entry;
+	slug: string;
+	staticUrl: string;
+	laden: Laden;
+}
+
+const { band, naam, entry, slug, staticUrl, laden } = Astro.props;
+const leeg = (deel: BandData) =>
+	deel.blokken.length > 0 &&
+	deel.blokken.every(
+		(blok) => blok.soort === "tekst" && blok.optioneel && !String(waarde(entry, blok.veld) ?? "").trim(),
+	);
+---
+
+{band.groep ? (
+	<div class="groep" style={groepVars(band.groep)}>
+		{(band.banden ?? [])
+			.filter((deel) => !leeg(deel))
+			.map((deel) => (
+				<Band band={deel} naam={naam} entry={entry} slug={slug} staticUrl={staticUrl} laden={laden} />
+			))}
+	</div>
+) : (
+	<Band band={band} naam={naam} entry={entry} slug={slug} staticUrl={staticUrl} laden={laden} />
+)}

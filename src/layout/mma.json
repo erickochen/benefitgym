@@ -188,150 +188,162 @@
      }
     },
     {
-     "blokken": [
+     "blokken": [],
+     "groep": {
+      "y": 335.765625,
+      "h": 365.765625,
+      "anker": "boven"
+     },
+     "banden": [
       {
-       "soort": "tekst",
-       "veld": "hero_intro",
-       "tag": "p",
-       "stijl": "black-cursief-26-4-wit",
-       "x": 117.734375,
-       "y": 335.765625,
-       "w": 420,
-       "kolom": {
-        "tablet": {
-         "breedte": "vul"
-        },
-        "phone": {
-         "breedte": "vul"
+       "blokken": [
+        {
+         "soort": "tekst",
+         "veld": "hero_intro",
+         "tag": "p",
+         "stijl": "black-cursief-26-4-wit",
+         "x": 117.734375,
+         "y": 335.765625,
+         "w": 420,
+         "kolom": {
+          "tablet": {
+           "breedte": "vul"
+          },
+          "phone": {
+           "breedte": "vul"
+          }
+         },
+         "gat": 0
         }
-       }
-      }
-     ],
-     "kolom": {
-      "tablet": {
-       "rand": [
-        32,
-        48,
-        8,
-        48
        ],
-       "kleur": "rgb(19, 22, 29)",
-       "breedte": "vul",
-       "rij": {
-        "rand": [
-         0,
-         0,
-         0,
-         0
-        ],
-        "uitlijning": "flex-start"
-       }
-      },
-      "phone": {
-       "rand": [
-        32,
-        24,
-        8,
-        24
-       ],
-       "kleur": "rgb(19, 22, 29)",
-       "breedte": "vul",
-       "rij": {
-        "rand": [
-         0,
-         0,
-         0,
-         0
-        ],
-        "uitlijning": "flex-start"
-       }
-      }
-     }
-    },
-    {
-     "blokken": [
-      {
-       "soort": "knop",
-       "veld": "hero_knop",
-       "link": "proefles_link",
-       "stijl": "antique-21-donker",
-       "x": 83.953125,
-       "y": 646.53125,
-       "w": 254,
-       "h": 55,
-       "radius": 28,
-       "achtergrond": "rgb(255, 255, 255)",
-       "beeld": null,
-       "tekst": {
-        "x": 28.359375,
-        "y": 10.703125,
-        "w": 197.265625
-       },
-       "z": 5,
        "kolom": {
         "tablet": {
-         "breedte": 254,
-         "hoogte": 55,
-         "vulling": "rgba(0, 0, 0, 0)",
-         "beeld": {
-          "bestand": "mma/hero_knop-kolom",
-          "breedte": 424
+         "rand": [
+          32,
+          48,
+          8,
+          48
+         ],
+         "kleur": "rgb(19, 22, 29)",
+         "breedte": "vul",
+         "rij": {
+          "rand": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "uitlijning": "flex-start"
          }
         },
         "phone": {
-         "breedte": 254,
-         "hoogte": 55,
-         "vulling": "rgba(0, 0, 0, 0)",
-         "beeld": {
-          "bestand": "mma/hero_knop-kolom",
-          "breedte": 424
+         "rand": [
+          32,
+          24,
+          8,
+          24
+         ],
+         "kleur": "rgb(19, 22, 29)",
+         "breedte": "vul",
+         "rij": {
+          "rand": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "uitlijning": "flex-start"
+         }
+        }
+       }
+      },
+      {
+       "blokken": [
+        {
+         "soort": "knop",
+         "veld": "hero_knop",
+         "link": "proefles_link",
+         "stijl": "antique-21-donker",
+         "x": 83.953125,
+         "y": 646.53125,
+         "w": 254,
+         "h": 55,
+         "radius": 28,
+         "achtergrond": "rgb(255, 255, 255)",
+         "beeld": null,
+         "tekst": {
+          "x": 28.359375,
+          "y": 10.703125,
+          "w": 197.265625
+         },
+         "z": 5,
+         "kolom": {
+          "tablet": {
+           "breedte": 254,
+           "hoogte": 55,
+           "vulling": "rgba(0, 0, 0, 0)",
+           "beeld": {
+            "bestand": "mma/hero_knop-kolom",
+            "breedte": 424
+           }
+          },
+          "phone": {
+           "breedte": 254,
+           "hoogte": 55,
+           "vulling": "rgba(0, 0, 0, 0)",
+           "beeld": {
+            "bestand": "mma/hero_knop-kolom",
+            "breedte": 424
+           }
+          }
+         },
+         "gat": 29.890625
+        }
+       ],
+       "kolom": {
+        "tablet": {
+         "rand": [
+          8,
+          48,
+          0,
+          48
+         ],
+         "kleur": "rgb(19, 22, 29)",
+         "z": 5,
+         "breedte": "vul",
+         "rij": {
+          "rand": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "uitlijning": "center"
+         }
+        },
+        "phone": {
+         "rand": [
+          8,
+          24,
+          0,
+          24
+         ],
+         "kleur": "rgb(19, 22, 29)",
+         "z": 5,
+         "breedte": "vul",
+         "rij": {
+          "rand": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "uitlijning": "center"
          }
         }
        }
       }
-     ],
-     "kolom": {
-      "tablet": {
-       "rand": [
-        8,
-        48,
-        0,
-        48
-       ],
-       "kleur": "rgb(19, 22, 29)",
-       "z": 5,
-       "breedte": "vul",
-       "rij": {
-        "rand": [
-         0,
-         0,
-         0,
-         0
-        ],
-        "uitlijning": "center"
-       }
-      },
-      "phone": {
-       "rand": [
-        8,
-        24,
-        0,
-        24
-       ],
-       "kleur": "rgb(19, 22, 29)",
-       "z": 5,
-       "breedte": "vul",
-       "rij": {
-        "rand": [
-         0,
-         0,
-         0,
-         0
-        ],
-        "uitlijning": "center"
-       }
-      }
-     }
+     ]
     },
     {
      "blokken": [
@@ -489,7 +501,7 @@
        "veld": "intro_tekst",
        "stijl": "regular-18-blauw",
        "x": 81.96875,
-       "y": -48,
+       "y": -93,
        "w": 514,
        "kolom": {
         "tablet": {
@@ -1639,161 +1651,173 @@
      }
     },
     {
-     "blokken": [
-      {
-       "soort": "tekst",
-       "veld": "waarom_kop",
-       "tag": "h2",
-       "stijl": "black-cursief-57-oranje",
-       "x": 93.890625,
-       "y": 407.609375,
-       "w": 837,
-       "kolom": {
-        "tablet": {
-         "breedte": "vul"
-        },
-        "phone": {
-         "breedte": "vul"
-        }
-       }
-      }
-     ],
-     "kolom": {
-      "tablet": {
-       "rand": [
-        32,
-        48,
-        32,
-        48
-       ],
-       "kleur": "rgb(255, 255, 255)",
-       "breedte": "vul",
-       "rij": {
-        "rand": [
-         0,
-         0,
-         0,
-         0
-        ],
-        "uitlijning": "flex-start"
-       }
-      },
-      "phone": {
-       "rand": [
-        32,
-        24,
-        32,
-        24
-       ],
-       "kleur": "rgb(255, 255, 255)",
-       "breedte": "vul",
-       "rij": {
-        "rand": [
-         0,
-         0,
-         0,
-         0
-        ],
-        "uitlijning": "flex-start"
-       }
-      }
-     }
-    },
-    {
      "blokken": [],
-     "uitsnede": {
-      "bestand": "foto-6.webp",
-      "alt": "foto_4_alt",
-      "breedte": 1082,
-      "kleiner": [
-       480,
-       720,
-       900,
-       1080
-      ]
+     "groep": {
+      "y": 407.609375,
+      "h": 531.15625,
+      "anker": "onder"
      },
-     "kolom": {
-      "tablet": {
-       "rand": [
-        0,
-        0,
-        0,
-        0
-       ],
-       "breedte": "vul",
-       "verhouding": "1.63 / 1"
-      },
-      "phone": {
-       "rand": [
-        0,
-        0,
-        0,
-        0
-       ],
-       "breedte": "vul",
-       "verhouding": "1.63 / 1"
-      }
-     }
-    },
-    {
-     "blokken": [
+     "banden": [
       {
-       "soort": "alineas",
-       "veld": "waarom_tekst",
-       "stijl": "regular-18-grijs-regel-1-444",
-       "x": 108.046875,
-       "y": 560.96875,
-       "w": 535,
+       "blokken": [
+        {
+         "soort": "tekst",
+         "veld": "waarom_kop",
+         "tag": "h2",
+         "stijl": "black-cursief-57-oranje",
+         "x": 93.890625,
+         "y": 407.609375,
+         "w": 837,
+         "kolom": {
+          "tablet": {
+           "breedte": "vul"
+          },
+          "phone": {
+           "breedte": "vul"
+          }
+         },
+         "gat": 0
+        }
+       ],
        "kolom": {
         "tablet": {
-         "breedte": "vul"
+         "rand": [
+          32,
+          48,
+          32,
+          48
+         ],
+         "kleur": "rgb(255, 255, 255)",
+         "breedte": "vul",
+         "rij": {
+          "rand": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "uitlijning": "flex-start"
+         }
         },
         "phone": {
-         "breedte": "vul"
+         "rand": [
+          32,
+          24,
+          32,
+          24
+         ],
+         "kleur": "rgb(255, 255, 255)",
+         "breedte": "vul",
+         "rij": {
+          "rand": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "uitlijning": "flex-start"
+         }
+        }
+       }
+      },
+      {
+       "blokken": [],
+       "uitsnede": {
+        "bestand": "foto-6.webp",
+        "alt": "foto_4_alt",
+        "breedte": 1082,
+        "kleiner": [
+         480,
+         720,
+         900,
+         1080
+        ]
+       },
+       "kolom": {
+        "tablet": {
+         "rand": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "breedte": "vul",
+         "verhouding": "1.63 / 1"
+        },
+        "phone": {
+         "rand": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "breedte": "vul",
+         "verhouding": "1.63 / 1"
+        }
+       }
+      },
+      {
+       "blokken": [
+        {
+         "soort": "alineas",
+         "veld": "waarom_tekst",
+         "stijl": "regular-18-grijs-regel-1-444",
+         "x": 108.046875,
+         "y": 560.96875,
+         "w": 535,
+         "kolom": {
+          "tablet": {
+           "breedte": "vul"
+          },
+          "phone": {
+           "breedte": "vul"
+          }
+         },
+         "gat": 33.328125
+        }
+       ],
+       "kolom": {
+        "tablet": {
+         "rand": [
+          32,
+          48,
+          8,
+          48
+         ],
+         "kleur": "rgb(255, 255, 255)",
+         "breedte": "vul",
+         "rij": {
+          "rand": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "uitlijning": "flex-start"
+         }
+        },
+        "phone": {
+         "rand": [
+          32,
+          24,
+          8,
+          24
+         ],
+         "kleur": "rgb(255, 255, 255)",
+         "breedte": "vul",
+         "rij": {
+          "rand": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "uitlijning": "flex-start"
+         }
         }
        }
       }
-     ],
-     "kolom": {
-      "tablet": {
-       "rand": [
-        32,
-        48,
-        8,
-        48
-       ],
-       "kleur": "rgb(255, 255, 255)",
-       "breedte": "vul",
-       "rij": {
-        "rand": [
-         0,
-         0,
-         0,
-         0
-        ],
-        "uitlijning": "flex-start"
-       }
-      },
-      "phone": {
-       "rand": [
-        32,
-        24,
-        8,
-        24
-       ],
-       "kleur": "rgb(255, 255, 255)",
-       "breedte": "vul",
-       "rij": {
-        "rand": [
-         0,
-         0,
-         0,
-         0
-        ],
-        "uitlijning": "flex-start"
-       }
-      }
-     }
+     ]
     },
     {
      "blokken": [
@@ -1943,214 +1967,291 @@
      }
     },
     {
-     "blokken": [
+     "blokken": [],
+     "groep": {
+      "y": 639.875,
+      "h": 248.5625,
+      "anker": "midden"
+     },
+     "banden": [
       {
-       "soort": "tekst",
-       "veld": "klaar_kop",
-       "tag": "h2",
-       "stijl": "black-cursief-36-wit-regel-1-4",
-       "x": 250.375,
-       "y": 639.875,
-       "w": 745,
-       "kolom": {
-        "tablet": {
-         "breedte": "vul"
-        },
-        "phone": {
-         "breedte": "vul"
-        }
-       }
-      }
-     ],
-     "kolom": {
-      "tablet": {
-       "rand": [
-        32,
-        48,
-        8,
-        48
-       ],
-       "kleur": "rgb(45, 45, 45)",
-       "breedte": "vul",
-       "rij": {
-        "rand": [
-         0,
-         0,
-         0,
-         0
-        ],
-        "uitlijning": "flex-start"
-       }
-      },
-      "phone": {
-       "rand": [
-        32,
-        24,
-        8,
-        24
-       ],
-       "kleur": "rgb(45, 45, 45)",
-       "breedte": "vul",
-       "rij": {
-        "rand": [
-         0,
-         0,
-         0,
-         0
-        ],
-        "uitlijning": "flex-start"
-       }
-      }
-     }
-    },
-    {
-     "blokken": [
-      {
-       "soort": "tekst",
-       "veld": "klaar_tekst",
-       "tag": "h2",
-       "stijl": "black-cursief-36-wit-regel-1-4",
-       "x": 223.546875,
-       "y": 699.3125,
-       "w": 798,
-       "kolom": {
-        "tablet": {
-         "breedte": "vul"
-        },
-        "phone": {
-         "breedte": "vul"
-        }
-       }
-      }
-     ],
-     "kolom": {
-      "tablet": {
-       "rand": [
-        8,
-        48,
-        8,
-        48
-       ],
-       "kleur": "rgb(45, 45, 45)",
-       "breedte": "vul",
-       "rij": {
-        "rand": [
-         0,
-         0,
-         0,
-         0
-        ],
-        "uitlijning": "flex-start"
-       }
-      },
-      "phone": {
-       "rand": [
-        8,
-        24,
-        8,
-        24
-       ],
-       "kleur": "rgb(45, 45, 45)",
-       "breedte": "vul",
-       "rij": {
-        "rand": [
-         0,
-         0,
-         0,
-         0
-        ],
-        "uitlijning": "flex-start"
-       }
-      }
-     }
-    },
-    {
-     "blokken": [
-      {
-       "soort": "knop",
-       "veld": "klaar_knop",
-       "link": "proefles_link",
-       "stijl": "antique-21-donker--2",
-       "x": 432.828125,
-       "y": 832.4375,
-       "w": 365,
-       "h": 56,
-       "radius": 28,
-       "achtergrond": "rgba(0, 0, 0, 0)",
-       "beeld": {
-        "bestand": "mma/klaar_knop",
-        "breedte": 730,
-        "kleiner": [
-         512
-        ],
-        "sizes": "(min-width: 1242px) 365px, (max-width: 809.98px) min(min(100vw, 1242px) - 48px, 365px), (min-width: 810px) and (max-width: 1241.98px) min(min(100vw, 1242px) - 96px, 365px)"
-       },
-       "tekst": {
-        "x": 28.25,
-        "y": 11.203125,
-        "w": 308.484375
-       },
-       "z": 5,
-       "kolom": {
-        "tablet": {
-         "breedte": {
-          "max": 365
+       "blokken": [
+        {
+         "soort": "tekst",
+         "veld": "klaar_kop",
+         "tag": "h2",
+         "stijl": "black-cursief-36-wit-regel-1-4",
+         "x": 250.375,
+         "y": 639.875,
+         "w": 745,
+         "kolom": {
+          "tablet": {
+           "breedte": "vul"
+          },
+          "phone": {
+           "breedte": "vul"
+          }
          },
-         "hoogte": 56,
-         "vulling": "rgba(0, 0, 0, 0)"
+         "gat": 0
+        }
+       ],
+       "kolom": {
+        "tablet": {
+         "rand": [
+          32,
+          48,
+          8,
+          48
+         ],
+         "kleur": "rgb(45, 45, 45)",
+         "breedte": "vul",
+         "rij": {
+          "rand": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "uitlijning": "flex-start"
+         }
         },
         "phone": {
-         "breedte": {
-          "max": 365
+         "rand": [
+          32,
+          24,
+          8,
+          24
+         ],
+         "kleur": "rgb(45, 45, 45)",
+         "breedte": "vul",
+         "rij": {
+          "rand": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "uitlijning": "flex-start"
+         }
+        }
+       }
+      },
+      {
+       "blokken": [
+        {
+         "soort": "tekst",
+         "veld": "klaar_tekst",
+         "tag": "h2",
+         "stijl": "black-cursief-36-wit-regel-1-4",
+         "x": 223.546875,
+         "y": 699.3125,
+         "w": 798,
+         "balanceer": true,
+         "kolom": {
+          "tablet": {
+           "breedte": "vul"
+          },
+          "phone": {
+           "breedte": "vul"
+          }
          },
-         "hoogte": 56,
-         "vulling": "rgba(0, 0, 0, 0)"
+         "gat": 9.03125
+        }
+       ],
+       "kolom": {
+        "tablet": {
+         "rand": [
+          8,
+          48,
+          8,
+          48
+         ],
+         "kleur": "rgb(45, 45, 45)",
+         "breedte": "vul",
+         "rij": {
+          "rand": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "uitlijning": "flex-start"
+         }
+        },
+        "phone": {
+         "rand": [
+          8,
+          24,
+          8,
+          24
+         ],
+         "kleur": "rgb(45, 45, 45)",
+         "breedte": "vul",
+         "rij": {
+          "rand": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "uitlijning": "flex-start"
+         }
+        }
+       }
+      },
+      {
+       "blokken": [
+        {
+         "soort": "tekst",
+         "veld": "klaar_zin",
+         "tag": "p",
+         "stijl": "regular-18-wit-midden",
+         "x": 223.546875,
+         "y": 699.3125,
+         "w": 798,
+         "optioneel": true,
+         "kolom": {
+          "tablet": {
+           "breedte": "vul"
+          },
+          "phone": {
+           "breedte": "vul"
+          }
+         },
+         "gat": 32.3125
+        }
+       ],
+       "kolom": {
+        "tablet": {
+         "rand": [
+          8,
+          48,
+          8,
+          48
+         ],
+         "kleur": "rgb(45, 45, 45)",
+         "breedte": "vul",
+         "rij": {
+          "rand": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "uitlijning": "flex-start"
+         }
+        },
+        "phone": {
+         "rand": [
+          8,
+          24,
+          8,
+          24
+         ],
+         "kleur": "rgb(45, 45, 45)",
+         "breedte": "vul",
+         "rij": {
+          "rand": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "uitlijning": "flex-start"
+         }
+        }
+       }
+      },
+      {
+       "blokken": [
+        {
+         "soort": "knop",
+         "veld": "klaar_knop",
+         "link": "proefles_link",
+         "stijl": "antique-21-donker--2",
+         "x": 432.828125,
+         "y": 832.4375,
+         "w": 365,
+         "h": 56,
+         "radius": 28,
+         "achtergrond": "rgba(0, 0, 0, 0)",
+         "beeld": {
+          "bestand": "mma/klaar_knop",
+          "breedte": 730,
+          "kleiner": [
+           512
+          ],
+          "sizes": "(min-width: 1242px) 365px, (max-width: 809.98px) min(min(100vw, 1242px) - 48px, 365px), (min-width: 810px) and (max-width: 1241.98px) min(min(100vw, 1242px) - 96px, 365px)"
+         },
+         "tekst": {
+          "x": 28.25,
+          "y": 11.203125,
+          "w": 308.484375
+         },
+         "z": 5,
+         "kolom": {
+          "tablet": {
+           "breedte": {
+            "max": 365
+           },
+           "hoogte": 56,
+           "vulling": "rgba(0, 0, 0, 0)"
+          },
+          "phone": {
+           "breedte": {
+            "max": 365
+           },
+           "hoogte": 56,
+           "vulling": "rgba(0, 0, 0, 0)"
+          }
+         },
+         "gat": 32.3125
+        }
+       ],
+       "kolom": {
+        "tablet": {
+         "rand": [
+          8,
+          48,
+          32,
+          48
+         ],
+         "kleur": "rgb(45, 45, 45)",
+         "z": 5,
+         "breedte": "vul",
+         "rij": {
+          "rand": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "uitlijning": "center"
+         }
+        },
+        "phone": {
+         "rand": [
+          8,
+          24,
+          32,
+          24
+         ],
+         "kleur": "rgb(45, 45, 45)",
+         "z": 5,
+         "breedte": "vul",
+         "rij": {
+          "rand": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "uitlijning": "center"
+         }
         }
        }
       }
-     ],
-     "kolom": {
-      "tablet": {
-       "rand": [
-        8,
-        48,
-        32,
-        48
-       ],
-       "kleur": "rgb(45, 45, 45)",
-       "z": 5,
-       "breedte": "vul",
-       "rij": {
-        "rand": [
-         0,
-         0,
-         0,
-         0
-        ],
-        "uitlijning": "center"
-       }
-      },
-      "phone": {
-       "rand": [
-        8,
-        24,
-        32,
-        24
-       ],
-       "kleur": "rgb(45, 45, 45)",
-       "z": 5,
-       "breedte": "vul",
-       "rij": {
-        "rand": [
-         0,
-         0,
-         0,
-         0
-        ],
-        "uitlijning": "center"
-       }
-      }
-     }
+     ]
     }
    ]
   },

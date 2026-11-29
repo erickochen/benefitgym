@@ -981,6 +981,17 @@
           }
         },
         {
+          "slug": "klaar_zin",
+          "label": "Klaar · Zin boven de knop (alleen op de pagina MMA)",
+          "type": "text",
+          "validation": {
+            "maxLength": 110
+          },
+          "options": {
+            "rows": 2
+          }
+        },
+        {
           "slug": "klaar_knop",
           "label": "Klaar · Knop",
           "type": "string",

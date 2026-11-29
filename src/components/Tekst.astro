@@ -36,7 +36,7 @@ const klasse = `blok s-${blok.stijl}`;
 		return (
 			<Tag
 				id={ANKER_VELD[blok.veld]}
-				class:list={[klasse, blokKlasse(blok), ANKER_VELD[blok.veld] && "anker"]}
+				class:list={[klasse, blokKlasse(blok), ANKER_VELD[blok.veld] && "anker", blok.balanceer && "balanceer"]}
 				style={plek}
 				{...entry.edit[blok.veld]}
 			>
