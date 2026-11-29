@@ -155,6 +155,17 @@ img.alleen-kolom {
 	display: none;
 }
 
+/* A photo link lies on the drawing in the shape of its photo, above the next section that the photo may reach into. */
+.foto-link {
+	position: absolute;
+	left: var(--left);
+	top: var(--top);
+	width: var(--width);
+	height: var(--height);
+	clip-path: var(--vorm);
+	z-index: 1;
+}
+
 /* Text for a screen reader alone. */
 .verborgen {
 	position: absolute;
@@ -342,6 +353,14 @@ img.alleen-kolom {
 		height: auto;
 		aspect-ratio: var(--u-ratio);
 		object-fit: cover;
+	}
+
+	/* In the column a photo link covers its cut-out, which carries the same shape. */
+	.met-kolom .foto-link {
+		inset: 0;
+		width: auto;
+		height: auto;
+		z-index: auto;
 	}
 
 	.met-kolom .band .blok {

@@ -1,6 +1,7 @@
 ---
 // One field on its measured place. A Portable Text field becomes a column of paragraphs.
-// In the column a digit stands in a box of its own beside its line.
+// In the column a digit stands in a box of its own beside its line. A text that links on holds its link inside, so
+// only the words themselves take a click.
 import type { PortableTextBlock } from "emdash";
 import { PortableText } from "emdash/ui";
 import { ANKER_VELD, type Blok, type Entry, blokKlasse, blokStijl, kolomVars, plekVan, waarde } from "../layout";
@@ -32,20 +33,20 @@ const klasse = `blok s-${blok.stijl}`;
 		const Tag = blok.tag as "p" | "h1" | "h2" | "h3";
 		const tekst = waarde(entry, blok.veld) as string;
 		const href = blok.link ? (waarde(entry, blok.link) as string | undefined) : undefined;
-		return href ? (
-			<a class:list={["blok", "link", blokKlasse(blok)]} href={href} style={plek}>
-				<Tag class={`s-${blok.stijl}`} style="margin:0" {...entry.edit[blok.veld]}>
-					{tekst}
-				</Tag>
-			</a>
-		) : (
+		return (
 			<Tag
 				id={ANKER_VELD[blok.veld]}
 				class:list={[klasse, blokKlasse(blok), ANKER_VELD[blok.veld] && "anker"]}
 				style={plek}
 				{...entry.edit[blok.veld]}
 			>
-				{tekst}
+				{href ? (
+					<a class="link" href={href}>
+						{tekst}
+					</a>
+				) : (
+					tekst
+				)}
 			</Tag>
 		);
 	})()}

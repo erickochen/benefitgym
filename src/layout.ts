@@ -172,9 +172,21 @@ export const UITSNEDE_SIZES = "100vw";
 // names that page, a tile holds bands of its own and a portrait names the field of its person.
 export interface Band {
 	blokken: Blok[];
-	uitsnede?: { bestand: string; pagina?: string; alt?: string; altNaam?: string } & Maten;
+	uitsnede?: { bestand: string; pagina?: string; alt?: string; altNaam?: string; link?: FotoLink } & Maten;
 	kolom?: PerStand<BandMaat> | null;
 	banden?: Band[];
+}
+
+// A photo that links on: its url field, its box on the drawing plus its shape as percentages of that box.
+export interface FotoLink extends Vak {
+	veld: string;
+	vorm: [number, number][];
+}
+
+// The place of a photo link on the drawing plus its shape, which the cut-out in the column shares.
+export function fotoLinkStijl(link: FotoLink): string {
+	const punten = link.vorm.map(([x, y]) => `${x}% ${y}%`).join(",");
+	return `${plekVan(link)};--vorm:polygon(${punten})`;
 }
 
 // A section of tiles in the column: its number of equal columns, the gap between the tiles plus its own padding.
