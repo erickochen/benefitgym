@@ -1,7 +1,8 @@
 ---
 // One band of a section: a box with its padding and color in the column, no box above it. A cut-out of another page
-// comes from the folder of that page. A tile holds bands of its own.
-import { type Band, type Entry, type Laden, bandVars, rijVars, waarde } from "../layout";
+// comes from the folder of that page. A tile holds bands of its own. A photo that links on gets a link in its shape,
+// left out of the tab order and hidden from a screen reader, since its heading carries the same link.
+import { type Band, type Entry, type Laden, bandVars, fotoLinkStijl, rijVars, waarde } from "../layout";
 import Blokken from "./Blokken.astro";
 import Uitsnede from "./Uitsnede.astro";
 
@@ -19,6 +20,8 @@ const { band, naam, entry, slug, staticUrl, laden } = Astro.props;
 const tekstVan = (veld?: string) => (veld ? ((waarde(entry, veld) as string | undefined) ?? "") : "");
 // A portrait without an alt text of its own is named by the person it shows.
 const alt = tekstVan(band.uitsnede?.alt) || tekstVan(band.uitsnede?.altNaam);
+const fotoLink = band.uitsnede?.link;
+const fotoHref = tekstVan(fotoLink?.veld);
 ---
 
 <div class:list={["band", band.kolom === null && "zonder-kolom"]} style={band.kolom ? bandVars(band.kolom) : undefined}>
@@ -30,6 +33,9 @@ const alt = tekstVan(band.uitsnede?.alt) || tekstVan(band.uitsnede?.altNaam);
 			staticUrl={staticUrl}
 			laden={laden}
 		/>
+	)}
+	{fotoLink && fotoHref && (
+		<a class="foto-link" href={fotoHref} tabindex="-1" aria-hidden="true" style={fotoLinkStijl(fotoLink)}></a>
 	)}
 	{band.banden?.map((deel) => (
 		<Astro.self band={deel} naam={naam} entry={entry} slug={slug} staticUrl={staticUrl} laden="lazy" />
