@@ -32,6 +32,10 @@ const laden: Laden = eerste ? "meteen" : "lazy";
 const hoogte = (h: number) => `--hoogte:calc(${h} * var(--s))`;
 // The slice of the drawing between two heights, the whole drawing scaled as on an uncut section.
 const venster = (vanaf: number) => `top:calc(${-vanaf} * var(--s));height:calc(${sectie.hoogte} * var(--s))`;
+// A hero drawing hides everything above its clip line. The other edges of the clip lie a pixel outside the image, so
+// its sides plus its foot render as before.
+const klem =
+	sectie.bovenrand === undefined ? undefined : `clip-path:inset(calc(${sectie.bovenrand} * var(--s)) -1px -1px)`;
 ---
 
 {sectie.gebouwd ? (
@@ -47,7 +51,7 @@ const venster = (vanaf: number) => `top:calc(${-vanaf} * var(--s));height:calc($
 						alt={alt}
 						eerste={eerste}
 						kolom={kolom}
-						style={venster(0)}
+						style={klem ? `${venster(0)};${klem}` : venster(0)}
 					/>
 				)}
 			</div>
@@ -88,7 +92,9 @@ const venster = (vanaf: number) => `top:calc(${-vanaf} * var(--s));height:calc($
 		class:list={["sectie", sectie.raster && "raster"]}
 		style={sectie.raster ? `${hoogte(sectie.hoogte)};${rasterVars(sectie.raster)}` : hoogte(sectie.hoogte)}
 	>
-		{tekening && <Tekening src={tekening.src} maten={tekening.maten} alt={alt} eerste={eerste} kolom={kolom} />}
+		{tekening && (
+			<Tekening src={tekening.src} maten={tekening.maten} alt={alt} eerste={eerste} kolom={kolom} style={klem} />
+		)}
 		{boven.map((band) => (
 			<Deel band={band} naam={sectie.naam} entry={entry} slug={slug} staticUrl={staticUrl} laden={laden} />
 		))}

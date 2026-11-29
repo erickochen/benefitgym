@@ -320,6 +320,8 @@ export interface Sectie {
 	hoogte: number;
 	tekening?: string;
 	tekeningMaten?: Maten;
+	// The row from which a hero drawing shows, so its photo starts on the same row as its orange block.
+	bovenrand?: number;
 	gebouwd?: Gebouwd;
 	// The alt fields of the photos in the drawing, in reading order.
 	alts?: string[];
