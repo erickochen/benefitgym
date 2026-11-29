@@ -115,6 +115,7 @@ export interface Sportpagina {
   uitklap_tekst?: PortableTextBlock[];
   klaar_kop?: string;
   klaar_tekst?: string;
+  klaar_zin?: string;
   klaar_knop?: string;
   faq_kop?: string;
   aanmelden_kop?: string;

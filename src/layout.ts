@@ -20,10 +20,20 @@ export interface Beeld {
 	terugval?: "webp";
 }
 
-// A block with a z-index lies above the next sections, as its measured item does.
+// A block with a z-index lies above the next sections, as its measured item does. In a group it keeps the gap it
+// measured above it. An optional text leaves the page, band and all, while its field is empty. A balanced text keeps
+// its lines about equally long.
 export type Blok = (
 	| ({ soort: "logo"; beeld: Beeld } & Vak)
-	| ({ soort: "tekst"; veld: string; link?: string; tag: string; stijl: string } & Plek)
+	| ({
+			soort: "tekst";
+			veld: string;
+			link?: string;
+			tag: string;
+			stijl: string;
+			optioneel?: true;
+			balanceer?: true;
+	  } & Plek)
 	| ({ soort: "alineas"; veld: string; stijl: string } & Plek)
 	| ({ soort: "cijfer"; n: number; stijl: string } & Plek)
 	| ({
@@ -86,7 +96,7 @@ export type Blok = (
 				icoon: Plek;
 			};
 	  } & Plek)
-) & { z?: number } & MetKolom;
+) & { z?: number; gat?: number } & MetKolom;
 
 // The anchors a link can jump to: the heading of the group Waarom plus the contact form. A sign-up form jumps to the
 // top of its section instead, so its heading comes along.
@@ -169,12 +179,27 @@ export const TEKENING_SIZES = `${ONTWERP_BREEDTE}px`;
 export const UITSNEDE_SIZES = "100vw";
 
 // A band holds its blocks; above 1242 it takes no box, so each block lies on the drawing. A cut-out of another page
-// names that page, a tile holds bands of its own and a portrait names the field of its person.
+// names that page, a tile holds bands of its own and a portrait names the field of its person. A group holds bands
+// of its own too: above 1242 they stand in flow inside its box, held at its top, middle or bottom.
 export interface Band {
 	blokken: Blok[];
 	uitsnede?: { bestand: string; pagina?: string; alt?: string; altNaam?: string; link?: FotoLink } & Maten;
 	kolom?: PerStand<BandMaat> | null;
 	banden?: Band[];
+	groep?: Groep;
+}
+
+export interface Groep {
+	y: number;
+	h: number;
+	anker: "boven" | "midden" | "onder";
+}
+
+const ANKER: Record<Groep["anker"], string> = { boven: "flex-start", midden: "center", onder: "flex-end" };
+
+// The box of a group plus where its blocks hold, as custom properties that basis.css reads.
+export function groepVars(groep: Groep): string {
+	return `--top:calc(${groep.y} * var(--s));--hoogte:calc(${groep.h} * var(--s));--anker:${ANKER[groep.anker]}`;
 }
 
 // A photo that links on: its url field, its box on the drawing plus its shape as percentages of that box.
@@ -589,10 +614,11 @@ export interface Entry {
 
 // The place of a block on its section, in design units, with its z-index when it has one. It goes as custom
 // properties that basis.css reads, so the column below 1242 can set its own instead.
-export function plekVan(blok: Plek & { h?: number; z?: number }): string {
+export function plekVan(blok: Plek & { h?: number; z?: number; gat?: number }): string {
 	const maat = blok.h === undefined ? "" : `;--height:calc(${blok.h} * var(--s))`;
 	const stapel = blok.z === undefined ? "" : `;--z:${blok.z}`;
-	return `--left:calc(${blok.x} * var(--s));--top:calc(${blok.y} * var(--s));--width:calc(${blok.w} * var(--s))${maat}${stapel}`;
+	const gat = blok.gat === undefined ? "" : `;--gat:calc(${blok.gat} * var(--s))`;
+	return `--left:calc(${blok.x} * var(--s));--top:calc(${blok.y} * var(--s));--width:calc(${blok.w} * var(--s))${maat}${stapel}${gat}`;
 }
 
 // The place of a part inside a block, which keeps it at every width.

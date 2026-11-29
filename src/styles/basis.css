@@ -99,6 +99,40 @@ picture {
 	display: contents;
 }
 
+/* A group fills the box its blocks measured and holds its top, middle or bottom there while its texts grow. Each
+block stands in flow with the gap it measured above it. */
+.groep {
+	position: absolute;
+	left: 0;
+	top: var(--top);
+	width: 100%;
+	height: var(--hoogte);
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	justify-content: var(--anker);
+	pointer-events: none;
+}
+
+.groep .blok {
+	position: relative;
+	top: auto;
+	flex: none;
+	margin-top: var(--gat, 0);
+}
+
+/* The box of a group lets clicks through; only its blocks plus their links and buttons take them. */
+.groep .blok,
+.groep a,
+.groep button {
+	pointer-events: auto;
+}
+
+/* A balanced text keeps its lines about equally long, so no word stands alone on the last one. */
+.blok.balanceer {
+	text-wrap: balance;
+}
+
 .alineas > p {
 	margin: 0;
 }
@@ -317,6 +351,16 @@ img.alleen-kolom {
 
 	.met-kolom .sectie-deel {
 		display: contents;
+	}
+
+	/* A group takes no box in the column, so its bands flow like the others and take clicks as they do. */
+	.met-kolom .groep {
+		display: contents;
+		pointer-events: auto;
+	}
+
+	.met-kolom .groep .blok {
+		margin-top: 0;
 	}
 
 	.met-kolom .band {
