@@ -322,6 +322,10 @@ export interface Sectie {
 	tekeningMaten?: Maten;
 	// The row from which a hero drawing shows, so its photo starts on the same row as its orange block.
 	bovenrand?: number;
+	// A flat strip over the drawing where a photo runs on below its block, in the color around it: from this row to
+	// the foot of the section, or from the top of the section down to that row.
+	voet?: { vanaf: number; kleur: string };
+	kop?: { tot: number; kleur: string };
 	gebouwd?: Gebouwd;
 	// The alt fields of the photos in the drawing, in reading order.
 	alts?: string[];

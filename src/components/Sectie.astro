@@ -36,6 +36,12 @@ const venster = (vanaf: number) => `top:calc(${-vanaf} * var(--s));height:calc($
 // its sides plus its foot render as before.
 const klem =
 	sectie.bovenrand === undefined ? undefined : `clip-path:inset(calc(${sectie.bovenrand} * var(--s)) -1px -1px)`;
+// The flat strips that end a photo on the foot of its block: the top one in the first part, the foot one in the last,
+// each placed from the top of its part.
+const kop = sectie.kop && `top:0;height:calc(${sectie.kop.tot} * var(--s));background:${sectie.kop.kleur}`;
+const voet = (vanaf: number) =>
+	sectie.voet && `top:calc(${sectie.voet.vanaf - vanaf} * var(--s));bottom:0;background:${sectie.voet.kleur}`;
+const voetOnder = snede !== undefined && snede.y < sectie.hoogte;
 ---
 
 {sectie.gebouwd ? (
@@ -54,6 +60,8 @@ const klem =
 						style={klem ? `${venster(0)};${klem}` : venster(0)}
 					/>
 				)}
+				{kop && <div class="tekening-vlak" style={kop}></div>}
+				{!voetOnder && voet(0) && <div class="tekening-vlak" style={voet(0)}></div>}
 			</div>
 			{boven.map((band) => (
 				<Deel band={band} naam={sectie.naam} entry={entry} slug={slug} staticUrl={staticUrl} laden={laden} />
@@ -80,6 +88,7 @@ const klem =
 							style={venster(snede.y)}
 						/>
 					)}
+					{voetOnder && voet(snede.y) && <div class="tekening-vlak" style={voet(snede.y)}></div>}
 				</div>
 				{snede.banden.map((band) => (
 					<Deel band={band} naam={sectie.naam} entry={entry} slug={slug} staticUrl={staticUrl} laden="lazy" />
@@ -95,6 +104,8 @@ const klem =
 		{tekening && (
 			<Tekening src={tekening.src} maten={tekening.maten} alt={alt} eerste={eerste} kolom={kolom} style={klem} />
 		)}
+		{kop && <div class="tekening-vlak" style={kop}></div>}
+		{voet(0) && <div class="tekening-vlak" style={voet(0)}></div>}
 		{boven.map((band) => (
 			<Deel band={band} naam={sectie.naam} entry={entry} slug={slug} staticUrl={staticUrl} laden={laden} />
 		))}
