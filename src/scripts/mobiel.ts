@@ -59,6 +59,11 @@ export function zetMobiel(menu: HTMLElement, paginaLogo: () => HTMLElement | und
 	// A page row leads elsewhere, so the panel closes; the login plus the button open their own tab or site.
 	for (const rij of paneel.querySelectorAll<HTMLAnchorElement>("ul a"))
 		rij.addEventListener("click", () => sluit(false));
+	// A button that jumps down this page closes the panel too, so the page can scroll. The focus follows the jump.
+	paneel.querySelector<HTMLAnchorElement>(".menu-mobiel-knop")?.addEventListener("click", (e) => {
+		const doel = e.currentTarget as HTMLAnchorElement;
+		if (doel.host === location.host && doel.pathname === location.pathname) zet(false);
+	});
 	nav.addEventListener("focusout", () => {
 		setTimeout(() => {
 			const nu = document.activeElement;

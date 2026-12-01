@@ -39,6 +39,8 @@ interface Props {
 	strook?: StrookInKolom;
 	/** Only the content, without the bar plus the footer, as the page that does not exist. */
 	kaal?: boolean;
+	/** Where the trial button of the menu leads on this page, instead of its own link. */
+	proefLink?: string;
 }
 
 // Each face carries the family name, weight and style the text styles ask for, so an element matches the same file.
@@ -56,7 +58,7 @@ const FONTS = [
 // The two faces above the fold: the hero intro plus the heading and the button.
 const PRELOAD = ["Interstate-BlackItalic.woff2", "AntiqueOliveCompact-Italic.woff2"];
 
-const { title, description, canonical, settings, content, footerOnder, kolom, strook, kaal } = Astro.props;
+const { title, description, canonical, settings, content, footerOnder, kolom, strook, kaal, proefLink } = Astro.props;
 const staticUrl = leesStaticUrl();
 const fontCss = FONTS.map(
 	([family, file, weight, style]) =>
@@ -117,7 +119,7 @@ const pageCtx = createPublicPageContext({
 			</main>
 		) : (
 			<Fragment>
-				<Menu items={items} staticUrl={staticUrl} />
+				<Menu items={items} staticUrl={staticUrl} proefLink={proefLink} />
 				<div class="kolom">
 					<main>
 						<slot />
