@@ -119,6 +119,20 @@
 	color: var(--u-wit);
 }
 
+/* Closed, the paint below the cut joins the paint above it. Open, the band lies between them, so a flat strip ends the
+   paint on the cut. The strip starts a pixel up in the foot of the band, which has its color, so the device row where
+   the two meet holds no paint at any scale. */
+.tekening-vlak.tong {
+	--u-naad: 1px;
+	top: calc(-1 * var(--u-naad));
+	height: calc(var(--tong) + var(--u-naad));
+	visibility: hidden;
+}
+
+.band:has(> .uitklap[open]) + .sectie-deel > .tekening-vlak.tong {
+	visibility: visible;
+}
+
 .uitklap[data-stand="kaart"] .uitklap-tekst {
 	box-sizing: border-box;
 	padding: calc(32 * var(--u-k));

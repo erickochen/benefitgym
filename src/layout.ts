@@ -313,8 +313,19 @@ export interface Gebouwd {
 	kolom?: PerStand<{ rand: number[]; gat: number }> & { strook: string };
 }
 
+// A flat strip over a line along one side of a drawing, as wide as the line plus between two rows of its section.
+export interface Rand {
+	kant: "links" | "rechts";
+	breed: number;
+	van: number;
+	tot: number;
+	kleur: string;
+}
+
 // A drawn section names its drawing; a built section carries its form instead.
-// A cut splits a drawn section where an explainer's text lies in flow; the blocks below it count from the cut.
+// A cut splits a drawn section where an explainer's text lies in flow; the blocks below it count from the cut. Paint
+// that runs on below the cut ends under a strip down to tong while the explainer is open, and an edge line through the
+// cut lies under a strip of its own.
 export interface Sectie {
 	naam: string;
 	hoogte: number;
@@ -332,7 +343,7 @@ export interface Sectie {
 	// The grid of a section of tiles below 1242.
 	raster?: PerStand<RasterMaat>;
 	banden: Band[];
-	snede?: { y: number; banden: Band[] };
+	snede?: { y: number; banden: Band[]; tong?: { tot: number; kleur: string }; randen?: Rand[] };
 }
 
 // The box of a field or a tile: border, rounding, fill plus padding as top, right, bottom and left.

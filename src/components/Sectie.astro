@@ -42,6 +42,17 @@ const kop = sectie.kop && `top:0;height:calc(${sectie.kop.tot} * var(--s));backg
 const voet = (vanaf: number) =>
 	sectie.voet && `top:calc(${sectie.voet.vanaf - vanaf} * var(--s));bottom:0;background:${sectie.voet.kleur}`;
 const voetOnder = snede !== undefined && snede.y < sectie.hoogte;
+// The strips over each edge line through the cut, cut to the rows of the part that draws them.
+const randen = (vanaf: number, tot: number) =>
+	(snede?.randen ?? []).flatMap((r) => {
+		const top = Math.max(r.van, vanaf);
+		const eind = Math.min(r.tot, tot);
+		const zijde = r.kant === "links" ? "left:0" : "left:auto;right:0";
+		const maat = `width:calc(${r.breed} * var(--s));top:calc(${top - vanaf} * var(--s));height:calc(${eind - top} * var(--s))`;
+		return top < eind ? [`${zijde};${maat};background:${r.kleur}`] : [];
+	});
+// The strip over the paint below the cut, from the top of the lower part; it shows while the explainer is open.
+const tong = snede?.tong && `--tong:calc(${snede.tong.tot - snede.y} * var(--s));background:${snede.tong.kleur}`;
 ---
 
 {sectie.gebouwd ? (
@@ -62,6 +73,9 @@ const voetOnder = snede !== undefined && snede.y < sectie.hoogte;
 				)}
 				{kop && <div class="tekening-vlak" style={kop}></div>}
 				{!voetOnder && voet(0) && <div class="tekening-vlak" style={voet(0)}></div>}
+				{randen(0, snede.y).map((stijl) => (
+					<div class="tekening-vlak" style={stijl}></div>
+				))}
 			</div>
 			{boven.map((band) => (
 				<Deel band={band} naam={sectie.naam} entry={entry} slug={slug} staticUrl={staticUrl} laden={laden} />
@@ -89,7 +103,11 @@ const voetOnder = snede !== undefined && snede.y < sectie.hoogte;
 						/>
 					)}
 					{voetOnder && voet(snede.y) && <div class="tekening-vlak" style={voet(snede.y)}></div>}
+					{randen(snede.y, sectie.hoogte).map((stijl) => (
+						<div class="tekening-vlak" style={stijl}></div>
+					))}
 				</div>
+				{tong && <div class="tekening-vlak tong" style={tong}></div>}
 				{snede.banden.map((band) => (
 					<Deel band={band} naam={sectie.naam} entry={entry} slug={slug} staticUrl={staticUrl} laden="lazy" />
 				))}
