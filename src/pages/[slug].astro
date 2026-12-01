@@ -1,7 +1,7 @@
 ---
 import { decodeSlug, getSiteSettingsWithCacheHint } from "emdash";
 import Pagina from "../components/Pagina.astro";
-import { strookInKolom, type Layout, type PraktischRegels } from "../layout";
+import { proefLinkVan, strookInKolom, type Layout, type PraktischRegels } from "../layout";
 import praktisch from "../layout/algemeen/praktisch.json";
 import Base from "../layouts/Base.astro";
 import { seoVoor, vindPagina } from "../paginas";
@@ -37,6 +37,7 @@ const seo = seoVoor(entry, settings, Astro.url.pathname.replace(/\/$/, ""), Astr
 	footerOnder={layout?.footer.onder}
 	kolom={layout?.kolom === true}
 	strook={strookInKolom(layout, praktisch as PraktischRegels)}
+	proefLink={proefLinkVan(layout, entry)}
 >
 	{layout ? (
 		<Pagina layout={layout} entry={entry} slug={bron} staticUrl={staticUrl} />

@@ -430,6 +430,15 @@ export function strookInKolom(layout: Layout | undefined, praktisch: PraktischRe
 	return undefined;
 }
 
+// A kids page signs up through the waitlist form. Its trial button in the menu follows the trial link of the page.
+const FORMULIER_WACHTLIJST = "wachtlijst";
+const PROEFLES_LINK = "proefles_link";
+export function proefLinkVan(layout: Layout | undefined, entry: Entry): string | undefined {
+	if (!layout?.secties.some((sectie) => sectie.gebouwd?.formulier === FORMULIER_WACHTLIJST)) return undefined;
+	const link = waarde(entry, PROEFLES_LINK);
+	return typeof link === "string" && link ? link : undefined;
+}
+
 // The class of each role of a Praktisch block, per color.
 type Rollen = Record<
 	"kop" | "subkop" | "tekst" | "link" | "kopcel" | "kopcelLaatste" | "kopcelVast" | "cel" | "prijs" | "punt",

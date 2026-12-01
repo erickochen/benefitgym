@@ -12,9 +12,11 @@ interface Props {
 	// The items of menu primary, which the layout reads once for the bar plus the footer.
 	items: MenuItem[];
 	staticUrl: string;
+	// Where the trial button leads on this page instead of its own link, in the same tab.
+	proefLink?: string;
 }
 
-const { items: menu, staticUrl } = Astro.props;
+const { items: menu, staticUrl, proefLink } = Astro.props;
 const m = data as MenuLayout;
 
 // The seed marks the button plus the login icon with a class; an item with children opens a panel.
@@ -58,6 +60,8 @@ const lijst = items.flatMap(({ item, soort, paneel }): Regel[] =>
 );
 const inloggen = items.find((i) => i.soort === "inloggen")?.item;
 const proef = items.find((i) => i.soort === "knop")?.item;
+const proefDoel = (item: MenuItem) =>
+	proefLink ? { href: proefLink } : { href: item.url, target: item.target, rel: relVan(item.target) };
 const p = m.paneel;
 const rand = (naam: string, waarden: number[]) =>
 	Object.fromEntries(["t", "r", "b", "l"].map((kant, i) => [`--${naam}-${kant}`, waarden[i]]));
@@ -251,7 +255,7 @@ const variabelen = Object.entries({
 						</div>
 					</div>
 				) : soort === "knop" ? (
-					<a class="menu-item menu-knop link" href={item.url} target={item.target} rel={relVan(item.target)}>
+					<a class="menu-item menu-knop link" {...proefDoel(item)}>
 						<Beeld beeld={m.knop.beeld} staticUrl={staticUrl} />
 						<span class={`s-${m.knop.stijl}`}>{item.label}</span>
 					</a>
@@ -342,12 +346,7 @@ const variabelen = Object.entries({
 					</a>
 				)}
 				{proef && (
-					<a
-						class={`menu-mobiel-knop s-${k.paneel.knop.stijl}`}
-						href={proef.url}
-						target={proef.target}
-						rel={relVan(proef.target)}
-					>
+					<a class={`menu-mobiel-knop s-${k.paneel.knop.stijl}`} {...proefDoel(proef)}>
 						{proef.label}
 					</a>
 				)}
