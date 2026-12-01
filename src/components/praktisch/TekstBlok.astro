@@ -1,15 +1,30 @@
 ---
-// Running text without a photo, which stops at a width of its own.
+// Running text without a photo, which stops at a width of its own. The intro of a page draws here too; in edit mode
+// it shows the editor of EmDash in the letter of the text.
+import { getEditMeta } from "emdash";
+import { PortableText } from "emdash/ui";
 import type { PraktischInhoudTekstBlock } from "../../../emdash-env";
+import type { PraktischRegels } from "../../layout";
+import data from "../../layout/algemeen/praktisch.json";
+import type { InleidingBlok } from "../../praktisch";
 import PraktischTekst from "./PraktischTekst.astro";
 
 interface Props {
-	value: PraktischInhoudTekstBlock;
+	value: PraktischInhoudTekstBlock & { edit?: InleidingBlok<unknown>["edit"] };
 }
 
+const regels = data as PraktischRegels;
 const { value } = Astro.props;
+// EmDash marks only a field of its own for editing, never the text inside a block.
+const bewerkbaar = Boolean(getEditMeta(value.tekst));
 ---
 
-<div class="praktisch-blok praktisch-kolom praktisch-smal">
-	<PraktischTekst value={value.tekst} vlak="wit" />
+<div class="praktisch-blok praktisch-kolom praktisch-smal" {...value.edit}>
+	{bewerkbaar ? (
+		<div class={`s-${regels.stijl.wit.tekst}`}>
+			<PortableText value={value.tekst} />
+		</div>
+	) : (
+		<PraktischTekst value={value.tekst} vlak="wit" />
+	)}
 </div>

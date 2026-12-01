@@ -1718,6 +1718,11 @@
           "type": "url"
         },
         {
+          "slug": "inleiding",
+          "label": "Inleiding boven de inhoud",
+          "type": "portableText"
+        },
+        {
           "slug": "inhoud",
           "label": "Inhoud",
           "type": "blocks",
