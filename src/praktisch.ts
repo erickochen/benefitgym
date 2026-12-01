@@ -83,6 +83,28 @@ export function bandenVan<T extends MetVlak>(blokken: readonly T[]): { vlak: Vla
 	return uit;
 }
 
+// The intro of a page is a field of its own above the blocks, so EmDash can edit it on the page. It draws as a text
+// block with the edit attributes of that field.
+export const INLEIDING = "inleiding";
+
+export interface InleidingBlok<P> {
+	_type: "tekst";
+	_version: 1;
+	_key: typeof INLEIDING;
+	tekst: P[];
+	edit?: { "data-emdash-ref"?: string };
+}
+
+// The blocks of a page with the intro in front, when the intro holds text.
+export function metInleiding<T, P extends object>(
+	inleiding: P[] | null | undefined,
+	blokken: readonly T[],
+	edit?: InleidingBlok<P>["edit"],
+): (T | InleidingBlok<P>)[] {
+	if (!inleiding || !delenVan(inleiding as PtBlok[]).length) return [...blokken];
+	return [{ _type: "tekst", _version: 1, _key: INLEIDING, tekst: inleiding, edit }, ...blokken];
+}
+
 // The width over the height of a photo, on three decimals as the measured page rounds it.
 export function verhouding(breedte: number, hoogte: number): number {
 	return Number((breedte / hoogte).toFixed(3));

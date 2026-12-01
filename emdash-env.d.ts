@@ -277,6 +277,7 @@ export interface Praktisch {
   hero_kop?: string;
   hero_alt?: string;
   proefles_link?: string;
+  inleiding?: PortableTextBlock[];
   inhoud?: PraktischInhoudBlock[];
   llms_regel?: string;
   createdAt: Date;

@@ -1,6 +1,7 @@
 ---
 // The flow of a Praktisch page below its hero: bands of one color with a brush edge between them, then the closing
 // section the footer lies over. Each block type has its own component.
+import type { PortableTextBlock } from "emdash";
 import { Blocks, defineBlockComponents } from "emdash/ui";
 import type { PraktischInhoudBlock } from "../../emdash-env";
 import {
@@ -13,7 +14,7 @@ import {
 	VOOR,
 } from "../layout";
 import data from "../layout/algemeen/praktisch.json";
-import { bandenVan } from "../praktisch";
+import { bandenVan, metInleiding } from "../praktisch";
 import Beeld from "./Beeld.astro";
 import Kolommen from "./praktisch/Kolommen.astro";
 import Lesrooster from "./praktisch/Lesrooster.astro";
@@ -29,9 +30,8 @@ interface Props {
 
 const regels = data as PraktischRegels;
 const { entry, pagina, staticUrl } = Astro.props;
-const banden = bandenVan(
-	((entry.data as { inhoud?: PraktischInhoudBlock[] | null }).inhoud ?? []) as PraktischInhoudBlock[],
-);
+const velden = entry.data as { inleiding?: PortableTextBlock[] | null; inhoud?: PraktischInhoudBlock[] | null };
+const banden = bandenVan(metInleiding(velden.inleiding, velden.inhoud ?? [], entry.edit.inleiding));
 const componenten = defineBlockComponents<PraktischInhoudBlock>({
 	tekst_met_foto: TekstMetFoto,
 	kolommen: Kolommen,
