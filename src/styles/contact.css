@@ -1,0 +1,374 @@
+/* The contact card plus its two buttons. They are no part of the drawn page, so their scale stays 1px on every width.
+   The card takes the white, the rounding, the ring plus the row colors of the menu panels. */
+.contact-tab,
+.contact-kaart,
+.menu-hoorn {
+	--s: 1px;
+	/* Above the bar plus the back button at 200, below the cookie banner at 300. */
+	--c-z: 250;
+	--c-focus: 2px solid rgb(236, 110, 29);
+	--c-letter: rgb(46, 46, 46);
+	--c-pil: linear-gradient(90deg, rgb(245, 159, 20), rgb(234, 86, 28));
+	--c-pil-letter: rgb(19, 23, 29);
+	--c-overgang: 0.12s ease-out;
+	--c-schuif: 0.16s ease-out;
+	/* The tab: four buttons of 44 under each other on the edge of the page column, dark like the back button. */
+	--c-tab: 56px;
+	--c-tab-rand: 6px;
+	--c-tab-gat: 4px;
+	--c-tab-vlak: rgba(19, 23, 29, 0.62);
+	--c-tab-vol: rgba(19, 23, 29, 0.86);
+	--c-tab-schaduw: rgba(0, 0, 0, 0.25) 0 2px 8px;
+	--c-knop: 44px;
+	--c-tab-icoon: 22px;
+	--c-hoorn-icoon: 24px;
+	--c-hoorn-gat: 8px;
+	/* The card: as wide as a menu panel, 12 beside the tab, 16 from the edges of the window at least. */
+	--c-kaart: 384px;
+	--c-kaart-gat: 12px;
+	--c-kaart-rand: 16px;
+	--c-kaart-schuif: 12px;
+	--c-binnen: 24px 14px;
+	--c-binnen-kolom: 16px 10px 24px;
+	--c-schaduw: rgba(0, 0, 0, 0.08) 0 8px 16px;
+	--c-foto: 72px;
+	--c-foto-ring: 2px;
+	--c-kop-gat: 16px;
+	--c-kop-rand: 10px;
+	--c-meta-gat: 4px;
+	/* The first two lines keep clear of the cross in the corner. */
+	--c-vrij: 40px;
+	--c-tekst-boven: 6px;
+	--c-lijn: 20px 10px 12px;
+	--c-lijn-kleur: rgba(46, 46, 46, 0.12);
+	--c-rij-gat: 2px;
+	--c-rij-binnen: 12px;
+	--c-rij-h: 52px;
+	--c-rij-rand: 6px 10px;
+	--c-icoon: 36px;
+	--c-icoon-maat: 18px;
+	--c-sluit-icoon: 20px;
+	--c-sluit-boven: 8px;
+	--c-sluit-rechts: 8px;
+	--c-sluit-boven-kolom: 4px;
+	--c-sluit-rechts-kolom: 10px;
+}
+
+.contact-tab {
+	position: fixed;
+	top: 50%;
+	right: max(0px, (100% - var(--cap)) / 2);
+	z-index: var(--c-z);
+	display: flex;
+	flex-direction: column;
+	gap: var(--c-tab-gat);
+	box-sizing: border-box;
+	width: var(--c-tab);
+	margin: 0;
+	padding: var(--c-tab-rand);
+	border: 0;
+	border-radius: calc(var(--paneel-radius) * var(--s)) 0 0 calc(var(--paneel-radius) * var(--s));
+	background-color: var(--c-tab-vlak);
+	box-shadow: var(--c-tab-schaduw);
+	color: rgb(255, 255, 255);
+	cursor: pointer;
+	transform: translateY(-50%);
+	transition: background-color var(--c-overgang);
+}
+
+.contact-tab:hover,
+.contact-tab[aria-expanded="true"] {
+	background-color: var(--c-tab-vol);
+}
+
+.contact-tab:focus-visible {
+	outline: var(--c-focus);
+	outline-offset: 2px;
+}
+
+.contact-tab > span {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: var(--c-knop);
+	height: var(--c-knop);
+}
+
+.contact-tab svg {
+	width: var(--c-tab-icoon);
+	height: var(--c-tab-icoon);
+}
+
+/* The handset stands right beside the hamburger in the bar of the column, which only shows below 1242. */
+.menu-hoorn {
+	display: flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: var(--c-knop);
+	height: var(--c-knop);
+	margin: 0 var(--c-hoorn-gat) 0 auto;
+	padding: 0;
+	border: 0;
+	border-radius: calc(var(--rij-radius) * var(--s));
+	background: none;
+	color: var(--streep-kleur);
+	cursor: pointer;
+}
+
+.menu-hoorn svg {
+	width: var(--c-hoorn-icoon);
+	height: var(--c-hoorn-icoon);
+}
+
+.menu-hoorn:focus-visible {
+	outline: var(--c-focus);
+	outline-offset: -2px;
+}
+
+/* The card opens to the left of the tab with its middle level with the tab. In a low window it scrolls on its own. */
+.contact-kaart {
+	position: fixed;
+	top: 50%;
+	right: calc(max(0px, (100% - var(--cap)) / 2) + var(--c-tab) + var(--c-kaart-gat));
+	z-index: var(--c-z);
+	box-sizing: border-box;
+	width: min(var(--c-kaart), 100% - var(--c-tab) - var(--c-kaart-gat) - var(--c-kaart-rand));
+	max-height: calc(100% - 2 * var(--c-kaart-rand));
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	padding: var(--c-binnen);
+	border-radius: calc(var(--paneel-radius) * var(--s));
+	background-color: var(--paneel-achtergrond);
+	box-shadow: var(--paneel-schaduw), var(--c-schaduw);
+	opacity: 0;
+	visibility: hidden;
+	transform: translate(var(--c-kaart-schuif), -50%);
+	transition:
+		opacity var(--c-overgang),
+		visibility var(--c-overgang),
+		transform var(--c-schuif);
+}
+
+/* Open, it shows at once, so the name can take the focus on the same click. */
+.contact-kaart.open {
+	opacity: 1;
+	visibility: visible;
+	transform: translate(0, -50%);
+	transition:
+		opacity var(--c-overgang),
+		visibility 0s,
+		transform var(--c-schuif);
+}
+
+.contact-sluit {
+	position: absolute;
+	top: var(--c-sluit-boven);
+	right: var(--c-sluit-rechts);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: var(--c-knop);
+	height: var(--c-knop);
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: calc(var(--rij-radius) * var(--s));
+	background: none;
+	color: var(--c-letter);
+	cursor: pointer;
+	transition: background-color var(--c-overgang);
+}
+
+.contact-sluit:hover {
+	background-color: var(--rij-vlak);
+}
+
+.contact-sluit:focus-visible {
+	outline: var(--c-focus);
+	outline-offset: -2px;
+}
+
+.contact-sluit svg {
+	width: var(--c-sluit-icoon);
+	height: var(--c-sluit-icoon);
+}
+
+.contact-kop {
+	display: flex;
+	align-items: flex-start;
+	gap: var(--c-kop-gat);
+	padding: 0 var(--c-kop-rand);
+}
+
+/* The photo in a round frame with the orange of the buttons around it. */
+.contact-ring {
+	flex: none;
+	box-sizing: border-box;
+	width: var(--c-foto);
+	height: var(--c-foto);
+	padding: var(--c-foto-ring);
+	border-radius: 50%;
+	background: var(--c-pil);
+}
+
+.contact-ring img {
+	display: block;
+	box-sizing: border-box;
+	width: 100%;
+	height: 100%;
+	border: var(--c-foto-ring) solid var(--paneel-achtergrond);
+	border-radius: 50%;
+	object-fit: cover;
+}
+
+.contact-meta {
+	display: flex;
+	flex-direction: column;
+	gap: var(--c-meta-gat);
+	min-width: 0;
+}
+
+.contact-meta > :first-child,
+.contact-naam {
+	padding-right: var(--c-vrij);
+}
+
+.contact-meta p {
+	margin: 0;
+}
+
+.contact-naam {
+	margin: 0;
+	font-family: "Interstate BlackItalic", sans-serif;
+	font-weight: 900;
+	font-size: 20px;
+	line-height: 24px;
+	color: var(--c-letter);
+	outline: none;
+}
+
+/* The text keeps the line breaks typed in the panel. */
+.contact-meta .contact-tekst {
+	margin-top: var(--c-tekst-boven);
+	font-family: "Interstate Regular", sans-serif;
+	font-weight: 500;
+	font-size: 15px;
+	line-height: 21px;
+	color: var(--c-letter);
+	white-space: pre-line;
+}
+
+.contact-lijn {
+	height: 1px;
+	margin: var(--c-lijn);
+	border: 0;
+	background-color: var(--c-lijn-kleur);
+}
+
+.contact-rijen {
+	display: flex;
+	flex-direction: column;
+	gap: var(--c-rij-gat);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+/* A row lights up under the mouse plus with focus like a row of the menu, where its ring comes along. */
+.contact-rij {
+	display: flex;
+	align-items: center;
+	gap: var(--c-rij-binnen);
+	box-sizing: border-box;
+	min-height: var(--c-rij-h);
+	padding: var(--c-rij-rand);
+	border-radius: calc(var(--rij-radius) * var(--s));
+	color: var(--c-letter);
+	text-decoration-line: none;
+	outline: none;
+	transition: background-color var(--c-overgang);
+}
+
+a.contact-rij:hover,
+a.contact-rij:focus {
+	background-color: var(--rij-vlak);
+}
+
+a.contact-rij:focus {
+	outline: var(--rij-ring);
+	outline-offset: calc(var(--rij-ring-afstand) * var(--s));
+}
+
+.contact-icoon {
+	display: flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: var(--c-icoon);
+	height: var(--c-icoon);
+	border-radius: 50%;
+	background: var(--c-pil);
+	color: var(--c-pil-letter);
+}
+
+.contact-icoon svg {
+	width: var(--c-icoon-maat);
+	height: var(--c-icoon-maat);
+}
+
+.contact-rij-tekst {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+}
+
+.contact-label {
+	font-family: "Interstate Bold", sans-serif;
+	font-weight: 700;
+	font-size: 16px;
+	line-height: 20px;
+}
+
+.contact-waarde {
+	font-family: "Interstate Regular", sans-serif;
+	font-weight: 500;
+	font-size: 15px;
+	line-height: 20px;
+	overflow-wrap: anywhere;
+}
+
+/* On a page with its column the handset takes over from the tab below 1242, and the card hangs under the bar across
+   the width like the menu. */
+@media (max-width: 1241.98px) {
+	.met-kolom .contact-tab {
+		display: none;
+	}
+
+	.met-kolom .contact-kaart {
+		top: var(--mobiel-hoogte);
+		right: 0;
+		left: 0;
+		width: auto;
+		max-height: calc(100vh - var(--mobiel-hoogte));
+		max-height: calc(100dvh - var(--mobiel-hoogte));
+		padding: var(--c-binnen-kolom);
+		border-radius: 0;
+		box-shadow: var(--mp-schaduw);
+		transform: none;
+	}
+
+	.met-kolom .contact-sluit {
+		top: var(--c-sluit-boven-kolom);
+		right: var(--c-sluit-rechts-kolom);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.contact-tab,
+	.contact-kaart,
+	.contact-sluit,
+	.contact-rij {
+		transition: none;
+	}
+}

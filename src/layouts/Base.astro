@@ -6,7 +6,8 @@ import Footer from "../components/Footer.astro";
 import Menu from "../components/Menu.astro";
 import Beeld from "../components/Beeld.astro";
 import Toestemming from "../components/Toestemming.astro";
-import { GEGEVENS_SLUG, type GegevensData } from "../gegevens";
+import Contact from "../components/Contact.astro";
+import { contactRijen, GEGEVENS_SLUG, type GegevensData } from "../gegevens";
 import type { StrookInKolom } from "../layout";
 import { staticUrl as leesStaticUrl } from "../static";
 import { gtmSrc, kopScript, meldingVan, tagManagerId, WIDGET_AREA } from "../toestemming";
@@ -21,6 +22,7 @@ import "../styles/gebouwd.css";
 import "../styles/formulier.css";
 import "../styles/praktisch.css";
 import "../styles/toestemming.css";
+import "../styles/contact.css";
 
 interface Props {
 	/** The full page title; SEO titles already carry the gym name. */
@@ -77,9 +79,12 @@ const [gegevens, cookies] = await Promise.all([
 	getWidgetAreaWithCacheHint(WIDGET_AREA),
 ]);
 if (Astro.cache?.enabled) for (const { cacheHint } of [gegevens, cookies]) Astro.cache.set(cacheHint);
-const tagManager = tagManagerId((gegevens.entry?.data as GegevensData | undefined)?.tag_manager);
+const feiten = gegevens.entry?.data as GegevensData | undefined;
+const tagManager = tagManagerId(feiten?.tag_manager);
 const melding = tagManager ? meldingVan(cookies.data?.widgets) : null;
 const gtm = tagManager && melding ? gtmSrc(tagManager) : null;
+// The contact card shows once Gegevens names someone plus a way to reach the gym; the bare page leaves it out.
+const contact = !kaal && feiten?.contact_naam?.trim() && contactRijen(feiten).length ? gegevens.entry : undefined;
 
 // No siteName: with it EmDash adds a bare WebSite block to every page. The structured-data plugin puts the graph on /
 // plus og:site_name on every page instead.
@@ -119,7 +124,8 @@ const pageCtx = createPublicPageContext({
 			</main>
 		) : (
 			<Fragment>
-				<Menu items={items} staticUrl={staticUrl} proefLink={proefLink} />
+				<Menu items={items} staticUrl={staticUrl} proefLink={proefLink} contact={Boolean(contact)} />
+				{contact && <Contact gegevens={contact.data as GegevensData} edit={contact.edit} />}
 				<div class="kolom">
 					<main>
 						<slot />

@@ -1,5 +1,6 @@
-// The facts of the gym as the footer, the structured data plus llms.txt show them, from the list Gegevens and Social.
-// No runtime import here, so the generator in the content scripts reads the same rules.
+// The facts of the gym as the footer, the structured data, llms.txt plus the contact card show them, from the list
+// Gegevens and Social. No runtime import here, so the generator in the content scripts reads the same rules.
+import type { ImageValue } from "emdash";
 
 /** The one entry of the list Gegevens, read on this slug. */
 export const GEGEVENS_SLUG = "benefit-gym";
@@ -14,6 +15,11 @@ export interface GegevensData {
 	land?: string;
 	telefoon?: string;
 	email?: string;
+	contact_foto?: ImageValue;
+	contact_rol?: string;
+	contact_naam?: string;
+	contact_tekst?: string;
+	contact_email?: string;
 	oprichtingsjaar?: string;
 	prijsbereik?: string;
 	breedtegraad?: number;
@@ -48,6 +54,33 @@ export function adresRegels(g: GegevensData | undefined): AdresRegel[] {
 	if (g.plaats) regels.push({ tekst: [g.postcode, g.plaats].filter(Boolean).join(" ") });
 	if (g.telefoon) regels.push({ tekst: g.telefoon, href: `tel:${internationaal(g.telefoon)}` });
 	return regels;
+}
+
+export type ContactSoort = "whatsapp" | "bellen" | "mail" | "adres";
+
+export interface ContactRij {
+	soort: ContactSoort;
+	/** The fact below the label; WhatsApp shows none. */
+	waarde?: string;
+	href?: string;
+	/** WhatsApp plus the map open in their own tab. */
+	nieuw: boolean;
+}
+
+/** The rows of the contact card in order. A row whose fact is empty stays out; the address without a map is no link. */
+export function contactRijen(g: GegevensData | undefined): ContactRij[] {
+	if (!g) return [];
+	const rijen: ContactRij[] = [];
+	if (g.telefoon) {
+		const nummer = internationaal(g.telefoon);
+		rijen.push({ soort: "whatsapp", href: `https://wa.me/${nummer.replace(/^\+/, "")}`, nieuw: true });
+		rijen.push({ soort: "bellen", waarde: g.telefoon, href: `tel:${nummer}`, nieuw: false });
+	}
+	const email = g.contact_email?.trim();
+	if (email) rijen.push({ soort: "mail", waarde: email, href: `mailto:${email}`, nieuw: false });
+	const adres = [g.straat, g.plaats].filter(Boolean).join(", ");
+	if (adres) rijen.push({ soort: "adres", waarde: adres, href: g.kaartlink || undefined, nieuw: Boolean(g.kaartlink) });
+	return rijen;
 }
 
 // Social holds handles; the profile addresses are built from them. A full address or a leading @ is taken as typed.

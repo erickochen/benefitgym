@@ -84,6 +84,16 @@ export const COOKIES = {
 	bewaard: "Je keuze is opgeslagen.",
 };
 
+// The contact card: the name of its two buttons, the close button plus the label of each row.
+export const CONTACT = {
+	knop: "Contact",
+	sluiten: "Sluiten",
+	whatsapp: "WhatsApp",
+	bellen: "Bellen",
+	mail: "Mail",
+	adres: "Ons adres",
+};
+
 // The message under a field the browser refuses, by the name of the field in the panel.
 export const MELDINGEN: Record<string, string> = {
 	naam: "Vul je naam in.",

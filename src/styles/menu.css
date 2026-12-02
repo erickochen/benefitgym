@@ -256,7 +256,7 @@ logo has left the window, then white with the badge. Only a page with its column
 		background-color: var(--mobiel-vol);
 	}
 
-	/* One screen down the button shows, while the panel is closed; scrolling up it hides again. */
+	/* One screen down the button shows, while the menu plus the contact card are closed; scrolling up it hides again. */
 	.met-kolom .menu-terug {
 		position: fixed;
 		right: var(--terug-rechts);
@@ -283,6 +283,11 @@ logo has left the window, then white with the badge. Only a page with its column
 	.met-kolom .menu-terug.toon {
 		opacity: 1;
 		visibility: visible;
+	}
+
+	.met-kolom .menu.open ~ .menu-terug.toon {
+		opacity: 0;
+		visibility: hidden;
 	}
 
 	.met-kolom .menu-terug:focus {
