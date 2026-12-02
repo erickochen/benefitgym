@@ -1,0 +1,87 @@
+---
+// The contact card of the owner from the list Gegevens: photo, role, name plus text, then a row per way to reach the
+// gym. From 1242 the tab on the right edge of the page opens it, below that the handset in the bar of the column.
+import { sanitizeHref, type EditProxy } from "emdash";
+import { Image } from "emdash/ui";
+import { CONTACT_ICOON } from "../contact-iconen";
+import { contactRijen, type GegevensData } from "../gegevens";
+import { relVan } from "../links";
+import { CONTACT, NIEUW_TABBLAD } from "../teksten";
+
+interface Props {
+	gegevens: GegevensData;
+	edit: EditProxy;
+}
+
+// The photo shows at this size in CSS pixels, so the browser picks the smallest file that is sharp.
+const FOTO_MAAT = "72px";
+
+const { gegevens: g, edit } = Astro.props;
+const rijen = contactRijen(g);
+---
+
+<button type="button" class="contact-tab" aria-controls="contact-kaart" aria-expanded="false" aria-label={CONTACT.knop}>
+	{rijen.map((r) => (
+		<span set:html={CONTACT_ICOON[r.soort]} />
+	))}
+</button>
+<section id="contact-kaart" class="contact-kaart" aria-labelledby="contact-naam">
+	<button type="button" class="contact-sluit" aria-label={CONTACT.sluiten}>
+		<Fragment set:html={CONTACT_ICOON.sluiten} />
+	</button>
+	<div class="contact-kop">
+		{g.contact_foto && (
+			<div class="contact-ring" {...edit.contact_foto}>
+				<Image image={g.contact_foto} alt="" sizes={FOTO_MAAT} />
+			</div>
+		)}
+		<div class="contact-meta">
+			{g.contact_rol && (
+				<p class="contact-rol s-menu-paneel-kop" {...edit.contact_rol}>
+					{g.contact_rol}
+				</p>
+			)}
+			<h2 id="contact-naam" class="contact-naam" tabindex="-1" {...edit.contact_naam}>
+				{g.contact_naam}
+			</h2>
+			{g.contact_tekst && (
+				<p class="contact-tekst" {...edit.contact_tekst}>
+					{g.contact_tekst}
+				</p>
+			)}
+		</div>
+	</div>
+	<hr class="contact-lijn" />
+	<ul class="contact-rijen">
+		{rijen.map((r) => {
+			const inhoud = (
+				<Fragment>
+					<span class="contact-icoon" set:html={CONTACT_ICOON[r.soort]} />
+					<span class="contact-rij-tekst">
+						<span class="contact-label">{CONTACT[r.soort]}</span>
+						{r.waarde && <span class="contact-waarde">{r.waarde}</span>}
+					</span>
+					{r.nieuw && <span class="verborgen">{NIEUW_TABBLAD}</span>}
+				</Fragment>
+			);
+			const doel = r.nieuw ? "_blank" : undefined;
+			return (
+				<li>
+					{r.href ? (
+						<a class="contact-rij" href={sanitizeHref(r.href)} target={doel} rel={relVan(doel)}>
+							{inhoud}
+						</a>
+					) : (
+						<div class="contact-rij">{inhoud}</div>
+					)}
+				</li>
+			);
+		})}
+	</ul>
+</section>
+
+<script>
+	import { zetContact } from "../scripts/contact";
+
+	zetContact();
+</script>

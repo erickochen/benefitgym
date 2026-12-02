@@ -2133,6 +2133,46 @@
           }
         },
         {
+          "slug": "contact_foto",
+          "label": "Contactblok · Foto",
+          "type": "image"
+        },
+        {
+          "slug": "contact_rol",
+          "label": "Contactblok · Rol",
+          "type": "string",
+          "validation": {
+            "maxLength": 20
+          }
+        },
+        {
+          "slug": "contact_naam",
+          "label": "Contactblok · Naam",
+          "type": "string",
+          "validation": {
+            "maxLength": 20
+          }
+        },
+        {
+          "slug": "contact_tekst",
+          "label": "Contactblok · Tekst",
+          "type": "text",
+          "validation": {
+            "maxLength": 140
+          },
+          "options": {
+            "rows": 3
+          }
+        },
+        {
+          "slug": "contact_email",
+          "label": "Contactblok · E-mail",
+          "type": "string",
+          "validation": {
+            "maxLength": 30
+          }
+        },
+        {
           "slug": "andere_naam",
           "label": "AI en zoekmachines · Ook bekend als",
           "type": "string",

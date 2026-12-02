@@ -1,11 +1,13 @@
 ---
 // The fixed bar from menu primary on the measured places. It turns white past the first scroll mark plus shows the badge past the second.
-// Below 1242 a page with its column shows the bar of the column instead: the badge plus the hamburger with its panel.
+// Below 1242 a page with its column shows the bar of the column instead: the badge, the handset of the contact card
+// plus the hamburger with its panel.
 import type { MenuItem } from "emdash";
 import { type MenuLayout, pixels } from "../layout";
 import data from "../layout/algemeen/menu.json";
 import { relVan } from "../links";
-import { MENU, NIEUW_TABBLAD, SITE_NAME, TERUG } from "../teksten";
+import { CONTACT_ICOON } from "../contact-iconen";
+import { CONTACT, MENU, NIEUW_TABBLAD, SITE_NAME, TERUG } from "../teksten";
 import Beeld from "./Beeld.astro";
 
 interface Props {
@@ -14,9 +16,11 @@ interface Props {
 	staticUrl: string;
 	// Where the trial button leads on this page instead of its own link, in the same tab.
 	proefLink?: string;
+	// The page carries the contact card, which the handset beside the hamburger opens.
+	contact?: boolean;
 }
 
-const { items: menu, staticUrl, proefLink } = Astro.props;
+const { items: menu, staticUrl, proefLink, contact } = Astro.props;
 const m = data as MenuLayout;
 
 // The seed marks the button plus the login icon with a class; an item with children opens a panel.
@@ -283,6 +287,17 @@ const variabelen = Object.entries({
 	{k && (
 		<nav class="menu-mobiel" aria-label={MENU}>
 			<a class="menu-mobiel-badge" href="/" aria-label={SITE_NAME} style={badgeBeeld} />
+			{contact && (
+				<button
+					type="button"
+					class="menu-hoorn"
+					aria-controls="contact-kaart"
+					aria-expanded="false"
+					aria-label={CONTACT.knop}
+				>
+					<Fragment set:html={CONTACT_ICOON.bellen} />
+				</button>
+			)}
 			<button
 				type="button"
 				class="menu-hamburger"
@@ -362,7 +377,7 @@ const variabelen = Object.entries({
 
 <script>
 	import { KOLOM_MEDIA } from "../layout";
-	import { zetMobiel } from "../scripts/mobiel";
+	import { paginaLogo, zetMobiel } from "../scripts/mobiel";
 	import { zetPanelen } from "../scripts/panelen";
 
 	// The bar switches where its two scroll marks leave the top of the window. Scrolling up switches it back at the same marks.
@@ -374,11 +389,6 @@ const variabelen = Object.entries({
 		// The bar of the column only shows on a page with its column, below 1242.
 		const metKolom = document.body.classList.contains("met-kolom");
 		const inKolom = matchMedia(KOLOM_MEDIA);
-		// The highest page logo that has a box, which the bar of the column follows.
-		const paginaLogo = () =>
-			[...document.querySelectorAll<HTMLElement>("main a.logo")]
-				.filter((a) => a.getClientRects().length)
-				.sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top)[0];
 		const zet = () => {
 			// The marks scale with the page, so they are compared in design units.
 			const y = (window.scrollY * breedte) / Math.min(window.innerWidth, breedte);
@@ -393,6 +403,6 @@ const variabelen = Object.entries({
 		addEventListener("resize", zet);
 		zet();
 		zetPanelen(menu);
-		zetMobiel(menu, paginaLogo);
+		zetMobiel(menu);
 	}
 </script>
