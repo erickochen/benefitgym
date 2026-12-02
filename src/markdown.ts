@@ -148,10 +148,15 @@ async function boom(antwoord: Response): Promise<Knoop> {
 				const knoop: Knoop = { tag: el.tagName.toLowerCase(), attrs, kinderen: [], ouder: hier };
 				hier.kinderen.push(knoop);
 				if (LEEG.has(knoop.tag)) return;
+				// A self-closing element, such as a path in an inline SVG, has no end tag either, so onEndTag throws.
+				try {
+					el.onEndTag(() => {
+						hier = knoop.ouder ?? wortel;
+					});
+				} catch {
+					return;
+				}
 				hier = knoop;
-				el.onEndTag(() => {
-					hier = knoop.ouder ?? wortel;
-				});
 			},
 		})
 		.onDocument({
