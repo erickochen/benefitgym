@@ -9,6 +9,7 @@ import { defineConfig } from "astro/config";
 import emdash from "emdash/astro";
 import { PAGINA_COLLECTIES } from "./src/collecties.mjs";
 import { DASHBOARD_ADMIN, DASHBOARD_ID, DASHBOARD_VERSIE } from "./src/plugins/dashboard-id.mjs";
+import { FORMULIERMAIL_ID, FORMULIERMAIL_VERSIE } from "./src/plugins/formuliermail-id.mjs";
 import { PANEEL_ID, PANEEL_VERSIE } from "./src/plugins/paneel-id.mjs";
 import { ZOEKMACHINES_ID, ZOEKMACHINES_VERSIE } from "./src/plugins/zoekmachines-id.mjs";
 
@@ -28,6 +29,14 @@ const paneel = {
 	version: PANEEL_VERSIE,
 	format: "native",
 	entrypoint: pad("./src/plugins/paneel.ts"),
+};
+
+// The mail of a form in Dutch, as a native plugin on the hook before a mail goes out.
+const formuliermail = {
+	id: FORMULIERMAIL_ID,
+	version: FORMULIERMAIL_VERSIE,
+	format: "native",
+	entrypoint: pad("./src/plugins/formuliermail.ts"),
 };
 
 // The table of pages on the dashboard of the admin, as a native plugin with a React widget.
@@ -95,6 +104,7 @@ export default defineConfig({
 					from: { email: "website@benefitgym.nl", name: "Benefit Gym" },
 				}),
 				formsPlugin(),
+				formuliermail,
 				zoekmachines,
 				paneel,
 			],

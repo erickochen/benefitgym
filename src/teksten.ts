@@ -68,6 +68,20 @@ export const FORMULIER = {
 	opDeHoogte: "Hou me op de hoogte",
 	// The line below the button when a form does not arrive.
 	mis: "Er ging iets mis",
+	// Behind the label of a field that may stay empty.
+	nietVerplicht: "(niet verplicht)",
+};
+
+// The label a field shows; a field that may stay empty says so once, also when its label in the panel already does.
+export const labelVan = (veld: { label: string; required: boolean }) =>
+	veld.required || veld.label.endsWith(FORMULIER.nietVerplicht)
+		? veld.label
+		: `${veld.label} ${FORMULIER.nietVerplicht}`;
+
+// The mail of a form: the line with the moment it was sent, plus the label of the field that opens the mail.
+export const MAIL = {
+	verstuurd: "Verstuurd op",
+	bericht: "Bericht",
 };
 
 // The cookie banner: its heading, the two categories, the buttons of both layers, the button in the footer plus what a
