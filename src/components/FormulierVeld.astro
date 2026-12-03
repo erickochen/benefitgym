@@ -5,7 +5,7 @@ import { DATUM, GROEP, type Veld } from "../formulier";
 import { type FormulierLayout, maat, stipStijl, tegelStijl, type VeldVak } from "../layout";
 import data from "../layout/algemeen/formulier.json";
 import type { DatumTegel, GroepTegel } from "../tegels";
-import { FORMULIER } from "../teksten";
+import { FORMULIER, labelVan } from "../teksten";
 
 interface Props {
 	velden: Veld[];
@@ -41,6 +41,7 @@ const kop = `margin-bottom:${maat(v.labelGat)}`;
 const uitleg = `margin-top:${maat(v.labelGat)}`;
 const [veld] = velden;
 const id = `${slug}-${veld.name}`;
+const label = labelVan(veld);
 // A group field needs the sport of its page; without one it shows its own options.
 const soort =
 	velden.length > 1
@@ -76,7 +77,7 @@ const voorwaarde = veld.condition ? JSON.stringify(veld.condition) : undefined;
 ) : soort === DATUM ? (
 	<fieldset class="formulier-keuze" data-condition={voorwaarde} aria-describedby={hulp}>
 		<legend class={`s-${v["kop-datum"]}`} style={kop}>
-			{veld.label}
+			{label}
 		</legend>
 		<div class="formulier-tegels" style={gat(v.tegelGat)}>
 			{[...datums, null].map((datum) => (
@@ -105,7 +106,7 @@ const voorwaarde = veld.condition ? JSON.stringify(veld.condition) : undefined;
 ) : soort === GROEP ? (
 	<fieldset class="formulier-keuze" data-condition={voorwaarde} aria-describedby={hulp}>
 		<legend class={`s-${v["kop-groep"]}`} style={kop}>
-			{veld.label}
+			{label}
 		</legend>
 		<div class="formulier-tegels los" style={gat(v.tegelGat)}>
 			{groepen.map((groep) => (
@@ -146,7 +147,7 @@ const voorwaarde = veld.condition ? JSON.stringify(veld.condition) : undefined;
 ) : soort === "keuze" ? (
 	<fieldset class="formulier-keuze" data-condition={voorwaarde} aria-describedby={hulp}>
 		<legend class={`s-${v["kop-datum"]}`} style={kop}>
-			{veld.label}
+			{label}
 		</legend>
 		<div class="formulier-tegels" style={gat(v.tegelGat)}>
 			{(veld.options ?? []).map((optie) => (
@@ -195,7 +196,7 @@ const voorwaarde = veld.condition ? JSON.stringify(veld.condition) : undefined;
 ) : (
 	<div class="formulier-veld" style={gat(v.labelGat)} data-condition={voorwaarde}>
 		<label for={id} class={`s-${v.label}`}>
-			{veld.label}
+			{label}
 		</label>
 		{soort === "textarea" ? (
 			<textarea

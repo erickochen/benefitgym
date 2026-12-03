@@ -19,6 +19,8 @@ The cookie banner plus Google Tag Manager run once the list Gegevens holds a con
 
 The contact card of the owner shows on every page once Gegevens holds a name for it. From 1242 wide a tab on the right edge of the page opens it; below that a handset beside the menu button does. Its rows link to WhatsApp and the phone of the gym, the mail address of the card plus the map.
 
+A form mails the gym in Dutch. The name of the form is the subject, the field Bericht opens the mail without its label, then come the other fields plus the time it was sent. A field that may stay empty shows "(niet verplicht)" behind its label on the page only.
+
 ## What does what
 
 | Path | Role |
@@ -32,7 +34,8 @@ The contact card of the owner shows on every page once Gegevens holds a name for
 | `src/layout/` | Generated: place, size and style of every field per page |
 | `src/styles/` | Page scale and styles, with generated text styles in `tekst.css` |
 | `src/scripts/` | Browser scripts, one per interactive part |
-| `src/plugins/` | Structured data, IndexNow, checks on save, the admin dashboard and the page for search engines and AI |
+| `src/plugins/` | Structured data, IndexNow, checks on save, the Dutch mail of a form, the admin dashboard and the page for search engines and AI |
+| `src/formuliermail.ts` | The mail of the forms plugin rewritten in Dutch |
 | `src/teksten.ts` | The texts that stay in code |
 | `src/worker.ts` | Worker entry: markdown for agents and cache headers |
 

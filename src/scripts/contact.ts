@@ -6,7 +6,7 @@ export function zetContact() {
 	const kaart = document.getElementById("contact-kaart");
 	if (!kaart) return;
 	const menu = document.querySelector<HTMLElement>(".menu");
-	const naam = document.getElementById("contact-naam");
+	const naam = document.getElementById("contact-kaart-naam");
 	const openers = [...document.querySelectorAll<HTMLButtonElement>(`[aria-controls="${kaart.id}"]`)];
 	const hoorn = openers.find((k) => k.classList.contains("menu-hoorn"));
 	const inBalk = () => Boolean(hoorn?.getClientRects().length);

@@ -25,7 +25,7 @@ const rijen = contactRijen(g);
 		<span set:html={CONTACT_ICOON[r.soort]} />
 	))}
 </button>
-<section id="contact-kaart" class="contact-kaart" aria-labelledby="contact-naam">
+<section id="contact-kaart" class="contact-kaart" aria-labelledby="contact-kaart-naam">
 	<button type="button" class="contact-sluit" aria-label={CONTACT.sluiten}>
 		<Fragment set:html={CONTACT_ICOON.sluiten} />
 	</button>
@@ -41,7 +41,7 @@ const rijen = contactRijen(g);
 					{g.contact_rol}
 				</p>
 			)}
-			<h2 id="contact-naam" class="contact-naam" tabindex="-1" {...edit.contact_naam}>
+			<h2 id="contact-kaart-naam" class="contact-naam" tabindex="-1" {...edit.contact_naam}>
 				{g.contact_naam}
 			</h2>
 			{g.contact_tekst && (
