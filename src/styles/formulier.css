@@ -102,6 +102,14 @@
 	--planner-rand: calc(24 * var(--s));
 	--planner-korps: calc(16.8 * var(--s));
 	--planner-ring-afstand: calc(2 * var(--s));
+	/* The confirmation after a send: its inner room, the gap between its lines, the check before its heading with the
+	   gap to it, the share of its circle the mark fills plus the line of the mark in units of its 24 wide drawing. */
+	--bevestiging-binnen: calc(24 * var(--s));
+	--bevestiging-gat: calc(16 * var(--s));
+	--vink: calc(36 * var(--s));
+	--vink-gat: calc(12 * var(--s));
+	--vink-teken: 60%;
+	--vink-lijn: 3;
 }
 
 .formulier-planner {
@@ -300,4 +308,64 @@
 .formulier:has(.formulier-stip.vol:checked) .formulier-uitleg.vol,
 .formulier:has(.formulier-stip.anders:checked) .formulier-uitleg.anders {
 	display: block;
+}
+
+/* Once a form arrived it makes way for its confirmation: the box of a field with a check in the orange of the
+   buttons, a heading, the sentence from the panel plus a button that brings the empty form back. */
+.formulier.verstuurd > :not(.formulier-bevestiging) {
+	display: none;
+}
+
+.formulier-bevestiging {
+	display: flex;
+	flex-direction: column;
+	gap: var(--bevestiging-gat);
+	padding: var(--bevestiging-binnen);
+}
+
+.formulier-bevestiging-kop {
+	display: flex;
+	align-items: center;
+	gap: var(--vink-gat);
+}
+
+/* The heading takes the focus from the script only, so it shows no ring. */
+.formulier-bevestiging h3 {
+	margin: 0;
+	outline: none;
+}
+
+.formulier-vink {
+	flex: none;
+	display: grid;
+	place-items: center;
+	width: var(--vink);
+	height: var(--vink);
+	border-radius: 50%;
+	background: linear-gradient(90deg, var(--pil-links), var(--pil-rechts));
+}
+
+.formulier-vink svg {
+	width: var(--vink-teken);
+	height: var(--vink-teken);
+	stroke: var(--pil-letter);
+	stroke-width: var(--vink-lijn);
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+/* A button in the look of the privacy link, since it acts on the page. */
+.formulier-opnieuw {
+	align-self: flex-start;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: none;
+	text-align: left;
+	cursor: pointer;
+}
+
+.formulier-opnieuw:focus-visible {
+	outline: var(--focus-dik) solid var(--focus);
+	outline-offset: var(--planner-ring-afstand);
 }
