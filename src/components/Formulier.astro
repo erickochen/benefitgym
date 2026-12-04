@@ -59,6 +59,10 @@ const hrefVan = (blok: PtBlok, span: Span) => {
 	return href ? sanitizeHref(href) : undefined;
 };
 const knop = knopStijl(v);
+// The confirmation takes the border plus fill of a field, the heading style of a card plus the line beside the form.
+const bevestiging = `border:${maat(v.invoer.rand)} solid ${v.invoer.randKleur};border-radius:${maat(v.invoer.radius)};background:${v.invoer.vulling}`;
+const KOP = "s-black-cursief-26-4-wit";
+const ZIN = "s-regular-18-wit--2";
 const deelProps = { slug, datums, groepen, sport, geenData };
 // The padding of a field runs top, right, bottom, left; a message under it starts at the right one, less its line.
 const RECHTS = 1;
@@ -134,7 +138,24 @@ const RECHTS = 1;
 			<span class={`formulier-knop-tekst s-${v.knop.stijl}`}>{definitie.settings.submitLabel}</span>
 			<span class="formulier-ring" aria-hidden="true" />
 		</button>
-		<p class="formulier-status verborgen" role="status" />
+		<template class="formulier-bevestiging-mal">
+			<div class="formulier-bevestiging" style={bevestiging}>
+				<div class="formulier-bevestiging-kop">
+					<span class="formulier-vink" aria-hidden="true">
+						<svg viewBox="0 0 24 24" fill="none">
+							<path d="M5 12.5l4.5 4.5L19 7.5" />
+						</svg>
+					</span>
+					<h3 class={KOP} tabindex="-1">
+						{FORMULIER.verstuurd}
+					</h3>
+				</div>
+				<p class={`formulier-bevestiging-zin ${ZIN}`} />
+				<button type="button" class={`formulier-opnieuw formulier-link ${ZIN}`} style={link}>
+					{FORMULIER.opnieuw}
+				</button>
+			</div>
+		</template>
 	</form>
 )}
 

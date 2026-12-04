@@ -70,6 +70,9 @@ export const FORMULIER = {
 	mis: "Er ging iets mis",
 	// Behind the label of a field that may stay empty.
 	nietVerplicht: "(niet verplicht)",
+	// The heading of the confirmation that takes the place of a sent form, plus its button to fill the form in again.
+	verstuurd: "Verstuurd",
+	opnieuw: "Nog een keer invullen",
 };
 
 // The label a field shows; a field that may stay empty says so once, also when its label in the panel already does.

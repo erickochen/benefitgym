@@ -1,6 +1,6 @@
 /* A form of the forms plugin: the browser checks every field with the Dutch message of the field, then the form goes
-as JSON to the submit route with its files as base64 plus the Turnstile token. The button turns a ring while it goes
-and shows the confirmation from the panel once it arrived. */
+as JSON to the submit route with its files as base64 plus the Turnstile token. The button turns a ring while it goes.
+Once it arrived the form makes way for its confirmation with the sentence from the panel. */
 
 // The answer of the submit route, as the plugin's own client reads it.
 interface Antwoord {
@@ -57,10 +57,6 @@ type Invoer = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;
 
 export function zetFormulier(form: HTMLFormElement, meldingen: Record<string, string>, teksten: { mis: string }) {
 	const knop = form.querySelector<HTMLButtonElement>(".formulier-knop");
-	const label = knop?.querySelector<HTMLElement>(".formulier-knop-tekst");
-	// A screen reader hears the confirmation here, since a button that changes its text says nothing.
-	const status = form.querySelector<HTMLElement>(".formulier-status");
-	const verstuur = label?.textContent ?? "";
 	// The text style of a message, the small one of the form.
 	const stijl = form.dataset.fout ?? "";
 	// Under the worker types the field types do not fit Element as a query type, so the query goes through HTMLElement.
@@ -148,33 +144,57 @@ export function zetFormulier(form: HTMLFormElement, meldingen: Record<string, st
 		if (veld.name && deelVan(veld)?.classList.contains("fout")) keur(veld);
 	});
 
-	// The button: Verstuur, a turning ring while sending, then the confirmation until a field changes.
-	const zetKnop = (stand: "rust" | "bezig" | "klaar", tekst = verstuur) => {
-		if (!knop || !label) return;
-		knop.classList.toggle("bezig", stand === "bezig");
-		if (stand === "bezig") knop.setAttribute("aria-busy", "true");
+	// The button turns a ring while the form goes.
+	const zetKnop = (draait: boolean) => {
+		if (!knop) return;
+		knop.classList.toggle("bezig", draait);
+		if (draait) knop.setAttribute("aria-busy", "true");
 		else knop.removeAttribute("aria-busy");
-		label.textContent = tekst;
-		if (status) status.textContent = stand === "klaar" ? tekst : "";
 	};
-	let klaar = false;
-	// A field that changes while the form goes makes the answer stale, so the button does not confirm it.
+	// A field that changes while the form goes makes the answer stale, so the form does not confirm it.
 	let gewijzigd = false;
 	const terug = () => {
 		form.querySelector(".formulier-mis")?.remove();
 		if (bezig) gewijzigd = true;
-		if (!klaar) return;
-		klaar = false;
-		zetKnop("rust");
 	};
 	const mis = () => {
-		zetKnop("rust");
+		zetKnop(false);
 		if (!knop || form.querySelector(".formulier-mis")) return;
 		const p = document.createElement("p");
 		p.className = `formulier-fout formulier-mis ${stijl}`;
 		p.setAttribute("role", "alert");
 		p.textContent = teksten.mis;
 		knop.insertAdjacentElement("afterend", p);
+	};
+
+	// Once the form arrived it makes way for its confirmation. The heading takes the focus from the form, which also
+	// scrolls the confirmation into view; a visitor who moved on during the send keeps their place.
+	const mal = form.querySelector<HTMLTemplateElement>(".formulier-bevestiging-mal");
+	const opnieuw = () => {
+		form.querySelector(".formulier-bevestiging")?.remove();
+		form.classList.remove("verstuurd");
+		form.reset();
+		for (const v of invoer()) wis(v);
+		// A token that did not come while the form was hidden gets a fresh challenge now the form shows again.
+		if (!token) vernieuw();
+		form.querySelector<HTMLElement>(".formulier-stip, .formulier-invoer")?.focus();
+	};
+	const bevestig = (zin: string) => {
+		if (!mal) return;
+		const deel = document.importNode(mal.content, true);
+		const kop = deel.querySelector<HTMLElement>("h3");
+		const regel = deel.querySelector<HTMLElement>(".formulier-bevestiging-zin");
+		// The sentence describes the heading, so a screen reader reads both as the focus lands.
+		if (zin && regel) {
+			regel.textContent = zin;
+			regel.id = `${form.dataset.formulier}-bevestiging-zin`;
+			kop?.setAttribute("aria-describedby", regel.id);
+		} else regel?.remove();
+		deel.querySelector(".formulier-opnieuw")?.addEventListener("click", opnieuw);
+		const actief = document.activeElement;
+		form.appendChild(deel);
+		form.classList.add("verstuurd");
+		if (!actief || actief === document.body || form.contains(actief)) kop?.focus();
 	};
 
 	// Turnstile only shows when it has something to ask.
@@ -222,12 +242,12 @@ export function zetFormulier(form: HTMLFormElement, meldingen: Record<string, st
 	let bezig = false;
 	form.addEventListener("submit", async (e) => {
 		e.preventDefault();
-		// A form that went or arrived waits for a change before it goes again.
-		if (bezig || klaar) return;
+		// A form that goes waits for its answer before it goes again.
+		if (bezig) return;
 		bezig = true;
 		gewijzigd = false;
 		form.querySelector(".formulier-mis")?.remove();
-		zetKnop("bezig");
+		zetKnop(true);
 		try {
 			if (!(await wachtOpToken())) throw new Error("geen token");
 			const data: Record<string, unknown> = {};
@@ -255,12 +275,8 @@ export function zetFormulier(form: HTMLFormElement, meldingen: Record<string, st
 			const body = (await r.json().catch(() => ({}))) as { data?: Antwoord } & Antwoord;
 			const antwoord = body.data ?? body;
 			if (antwoord.success) {
-				if (gewijzigd) {
-					zetKnop("rust");
-					return;
-				}
-				klaar = true;
-				zetKnop("klaar", antwoord.message || verstuur);
+				zetKnop(false);
+				if (!gewijzigd) bevestig(antwoord.message ?? "");
 				return;
 			}
 			// A field the plugin refuses gets its own message; anything else is one line below the button.
@@ -270,7 +286,7 @@ export function zetFormulier(form: HTMLFormElement, meldingen: Record<string, st
 					.slice(0, 1),
 			);
 			if (!velden.length || velden.some((v) => !meldingen[v.name])) throw new Error("onbekende fout");
-			zetKnop("rust");
+			zetKnop(false);
 			for (const v of velden) toon(v, meldingen[v.name]);
 			kondig();
 		} catch {
