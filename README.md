@@ -1,43 +1,77 @@
 # Benefit Gym
 
-The website of Benefit Gym in Schijndel.
+An illustrated gym website that the gym runs itself, built on EmDash and Cloudflare Workers.
 
-## Stack
+Benefit Gym is a gym in Schijndel, the Netherlands. Since 2007 it has offered group classes for every age: fitness, MMA, yoga, self-defense and classes for kids. This repository is the code behind [benefitgym.nl](https://benefitgym.nl). The site follows its illustrated design to the pixel, while the gym edits every word, photo and form itself.
 
-- [EmDash](https://docs.emdashcms.com/) as the CMS, on Astro 7
-- Cloudflare Workers with D1 for content, R2 for media and KV for cached queries
-- The EmDash forms plugin with Turnstile, mail through Cloudflare Email Sending
-- pnpm and Prettier
+## The stack
 
-## How it works
+- [EmDash](https://docs.emdashcms.com/), the open source CMS from Cloudflare, on [Astro](https://astro.build/) 7
+- [Cloudflare Workers](https://developers.cloudflare.com/workers/) with D1 for content, R2 for media and KV for cached queries
+- The EmDash forms plugin with Turnstile plus mail through Cloudflare Email Sending
+- TypeScript, pnpm and Prettier
 
-One Worker serves the site, the admin at `/_emdash/admin` and its API. Content lives in D1 and is edited in the admin or on the page itself. This repository holds the code plus the content model, never the content.
+## Why this stack
 
-A page is a stack of sections. Most are a fixed drawing with the fields on top, placed by the layout file of the page. On narrow screens the fields flow as one column. Fonts and drawings come from a separate host in `STATIC_URL`. Pages are cached at the edge and purged on publish.
+**The gym runs it.** EmDash comes with a complete admin: drafts, revisions, scheduling, media, menus, users and forms. Text can also be edited right on the page. Code only handles layout, artwork and behavior, so a new sentence never needs a developer.
 
-The cookie banner plus Google Tag Manager run once the list Gegevens holds a container ID and widget area Cookies holds the text of the banner. Every consent signal starts denied. Tag Manager only loads after a visitor allows statistics or marketing, on the page where that happens and on every page after it. Without an ID a page carries neither.
+**There is no server.** One Worker serves the public pages, the admin and its API. The database, the media and the cache sit in the same Cloudflare account. Nothing needs patching or scaling. A merge to `main` deploys through Workers Builds.
 
-The contact card of the owner shows on every page once Gegevens holds a name for it. From 1242 wide a tab on the right edge of the page opens it; below that a handset beside the menu button does. Its rows link to WhatsApp and the phone of the gym, the mail address of the card plus the map.
+**Fast by default.** Astro renders plain HTML with one small script per interactive part. React only runs inside the admin. Pages are cached at the edge and purged the moment something is published.
 
-A form mails the gym in Dutch. The name of the form is the subject, the field Bericht opens the mail without its label, then come the other fields plus the time it was sent. A field that may stay empty shows "(niet verplicht)" behind its label on the page only.
+**Open source.** EmDash, Astro and the forms plugin are MIT licensed. The site builds on EmDash as a theme with plugins instead of a fork, so it moves along with every release.
 
-## What does what
+## Built on top of EmDash
+
+### An illustrated theme
+
+A page is a stack of sections, most of them an illustration with the text fields on top. A layout file per page places each field at the exact position, width and type style of the design, at a width of 1242. Below that width the same elements reflow into a column grid for tablet and phone, so each field appears once in the HTML at every width.
+
+The layout files and text styles are generated from the design and hold no text. Content lives in the database. Fonts and artwork are licensed or private, so they live in their own R2 bucket on a separate host instead of in this repository.
+
+### Editing on the page
+
+The visual editing of EmDash lets an editor click a text on the page and change it in place. A small script adds the length limit of the admin, with a counter beside the field.
+
+### Forms
+
+The forms plugin stores the forms and their submissions. The theme draws each form itself from its definition in the admin, so labels, required fields and the button text stay editable there. Messages are in Dutch and Turnstile guards every submission.
+
+### Native plugins
+
+Four plugins in `src/plugins/` extend EmDash through its plugin API:
+
+| Plugin | Hooks into | What it adds |
+| --- | --- | --- |
+| `benefit-gym-dashboard` | Admin widgets plus an admin page | Dashboard cards for frequent tasks, submissions, drafts and every page. A findability page edits the title, description and share image of each page, with previews for Google, WhatsApp and AI search. Both use the styles of the admin, so they read as part of EmDash |
+| `benefit-gym-zoekmachines` | `page:metadata`, `content:afterPublish` and `content:afterUnpublish` | Structured data for the gym and each class, plus an IndexNow ping when a page changes |
+| `benefit-gym-paneel` | `content:beforeSave` plus `content:beforePublish` | Checks that keep the content model consistent, such as one entry for a single page collection |
+| `benefit-gym-formuliermail` | `email:beforeSend` | Form mail in Dutch |
+
+### Search engines and AI
+
+EmDash supplies the sitemap, robots.txt and Open Graph tags. On top of that the site builds `llms.txt` from the content and the menu. The Worker returns any page as markdown when a request asks for `text/markdown`, with front matter and the structured data included.
+
+### The Worker and the cache
+
+The Worker entry wraps the one from EmDash. It serves the markdown, lets browsers keep media for an hour and keeps a failed render out of the edge cache. Every public route has a cache rule with tags, so a publish purges the pages that read what changed.
+
+## Where things are
 
 | Path | Role |
 | --- | --- |
 | `astro.config.mjs` | EmDash, plugins and cache rules |
 | `wrangler.jsonc` | Worker, bindings and domain |
-| `seed/seed.json` | Content model, no content |
-| `src/pages/` | Routes, with llms.txt and the key file of IndexNow |
-| `src/components/` | Sections, fields, menu, footer, FAQ, reviews, forms, the cookie banner and the contact card |
-| `src/toestemming.ts` | The rules of the cookie banner and Consent Mode |
-| `src/layout/` | Generated: place, size and style of every field per page |
-| `src/styles/` | Page scale and styles, with generated text styles in `tekst.css` |
+| `seed/seed.json` | The content model, without content |
+| `src/components/` | The theme: sections, fields and the parts built in code |
+| `src/layout/` | Generated per page: place, size and style of every field |
+| `src/styles/` | Page scale and styles, with the generated text styles in `tekst.css` |
 | `src/scripts/` | Browser scripts, one per interactive part |
-| `src/plugins/` | Structured data, IndexNow, checks on save, the Dutch mail of a form, the admin dashboard and the page for search engines and AI |
-| `src/formuliermail.ts` | The mail of the forms plugin rewritten in Dutch |
-| `src/teksten.ts` | The texts that stay in code |
-| `src/worker.ts` | Worker entry: markdown for agents and cache headers |
+| `src/plugins/` | The native plugins and their admin screens |
+| `src/pages/` | Routes, including `llms.txt` |
+| `src/worker.ts` | The Worker entry |
+
+File names and identifiers are Dutch, like the site. Comments are English.
 
 ## Local development
 
@@ -47,10 +81,10 @@ pnpm emdash secrets generate --write=.env
 pnpm dev
 ```
 
-The site runs at http://localhost:4321 and loads the model into a local database on the first request. `/_emdash/api/setup/dev-bypass?content=0` creates a local admin and `/_emdash/api/auth/dev-bypass` signs you in. Set `STATIC_URL` in `.dev.vars` to a local server for `fonts/` and `tekeningen/<slug>/`, with a CORS header for the fonts.
+The site runs at http://localhost:4321 and loads the model into a local database on the first request. `/_emdash/api/setup/dev-bypass?content=0` creates a local admin and `/_emdash/api/auth/dev-bypass` signs you in. Fonts and artwork come from `STATIC_URL`: set it in `.dev.vars` to a local server for `fonts/` and `tekeningen/<slug>/`, with a CORS header for the fonts.
 
 `pnpm typecheck` runs `astro check`. `pnpm format` runs Prettier.
 
 ## Deploying
 
-A merge to `main` deploys through Workers Builds. By hand: `pnpm wrangler login`, then `pnpm run deploy`. The encryption key is a secret, set with `pnpm wrangler secret put EMDASH_ENCRYPTION_KEY`. `INDEXNOW_KEY`, 32 hex characters, is set the same way and turns on IndexNow on the production host.
+A merge to `main` deploys through Workers Builds. By hand: `pnpm wrangler login`, then `pnpm run deploy`. The encryption key is a secret, set with `pnpm wrangler secret put EMDASH_ENCRYPTION_KEY`. `INDEXNOW_KEY`, 32 hex characters, is set the same way and turns on IndexNow on the production host. A release that brings database migrations answers 503 until `emdash migrate` has run.
