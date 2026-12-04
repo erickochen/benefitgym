@@ -73,6 +73,14 @@ export const FORMULIER = {
 	// The heading of the confirmation that takes the place of a sent form, plus its button to fill the form in again.
 	verstuurd: "Verstuurd",
 	opnieuw: "Nog een keer invullen",
+	// The three boxes of a date plus the message of a date that is not complete, not real or still to come.
+	dag: "Dag",
+	maand: "Maand",
+	jaar: "Jaar",
+	onvolledig: "Vul de dag, de maand en het jaar in.",
+	jaartal: "Vul het jaar in met 4 cijfers.",
+	bestaat: "Deze datum bestaat niet.",
+	toekomst: "Deze datum ligt in de toekomst.",
 };
 
 // The label a field shows; a field that may stay empty says so once, also when its label in the panel already does.
@@ -123,4 +131,5 @@ export const MELDINGEN: Record<string, string> = {
 	groep: "Kies een groep.",
 	naam_kind: "Vul de naam van je kind in.",
 	naam_ouder: "Vul je naam in.",
+	geboortedatum: "Vul de geboortedatum van je kind in.",
 };

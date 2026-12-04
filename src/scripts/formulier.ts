@@ -1,6 +1,8 @@
 /* A form of the forms plugin: the browser checks every field with the Dutch message of the field, then the form goes
-as JSON to the submit route with its files as base64 plus the Turnstile token. The button turns a ring while it goes.
-Once it arrived the form makes way for its confirmation with the sentence from the panel. */
+as JSON to the submit route with its files as base64 plus the Turnstile token. The three boxes of a date go as one
+date. The button turns a ring while it goes. Once it arrived the form makes way for its confirmation with the sentence
+from the panel. */
+import { type Deel, type Fout, leesDatum, vandaagVan } from "../datum";
 
 // The answer of the submit route, as the plugin's own client reads it.
 interface Antwoord {
@@ -55,21 +57,48 @@ function laadTurnstile(): Promise<Turnstile> {
 
 type Invoer = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;
 
-export function zetFormulier(form: HTMLFormElement, meldingen: Record<string, string>, teksten: { mis: string }) {
+export function zetFormulier(
+	form: HTMLFormElement,
+	meldingen: Record<string, string>,
+	teksten: Record<"mis" | Exclude<Fout, "leeg">, string>,
+) {
 	const knop = form.querySelector<HTMLButtonElement>(".formulier-knop");
 	// The text style of a message, the small one of the form.
 	const stijl = form.dataset.fout ?? "";
+	// A box of a date has no name of its own: it stands for its date.
+	const naamVan = (veld: Invoer) => veld.dataset.datum ?? veld.name;
 	// Under the worker types the field types do not fit Element as a query type, so the query goes through HTMLElement.
 	const invoer = () =>
 		([...form.querySelectorAll<HTMLElement>("input, textarea, select")] as unknown as Invoer[]).filter(
-			(e) => e.type !== "hidden" && Boolean(e.name),
+			(e) => e.type !== "hidden" && Boolean(naamVan(e)),
 		);
 
-	// The part a field's message hangs in: its own field, or the fieldset of a choice of tiles.
+	// The part a field's message hangs in: its own field, or the fieldset of a choice of tiles or a date.
 	const deelVan = (veld: Invoer) =>
 		veld.closest<HTMLElement>(".formulier-keuze, .formulier-veld") ?? veld.parentElement;
-	const foutId = (veld: Invoer) => `${form.dataset.formulier}-${veld.name}-fout`;
+	const foutId = (veld: Invoer) => `${form.dataset.formulier}-${naamVan(veld)}-fout`;
 	const melding = (veld: Invoer) => meldingen[veld.name] ?? veld.validationMessage;
+
+	// A date writes itself into its hidden field. While it is wrong, its message sits on the box the browser jumps to,
+	// so the form does not go. Gives that message, or nothing for a date that may go.
+	const datumVan = (veld: Invoer) =>
+		veld.dataset.datum ? veld.closest<HTMLFieldSetElement>(".formulier-datum") : null;
+	const keurDatum = (vak: HTMLFieldSetElement) => {
+		const delen = [...vak.querySelectorAll<HTMLInputElement>("input[data-deel]")];
+		const waarden = Object.fromEntries(delen.map((d) => [d.dataset.deel, d.value])) as Record<Deel, string>;
+		const uitslag = leesDatum(waarden, vandaagVan(new Date()), vak.dataset.verplicht !== undefined);
+		const verborgen = vak.querySelector<HTMLInputElement>("input[type=hidden]");
+		if (verborgen) verborgen.value = uitslag.iso;
+		const tekst = !uitslag.fout
+			? ""
+			: uitslag.fout === "leeg"
+				? (meldingen[verborgen?.name ?? ""] ?? teksten.onvolledig)
+				: teksten[uitslag.fout];
+		for (const d of delen) d.setCustomValidity(d.dataset.deel === uitslag.deel ? tekst : "");
+		return tekst;
+	};
+	const datums = [...form.querySelectorAll<HTMLFieldSetElement>(".formulier-datum")];
+	for (const vak of datums) keurDatum(vak);
 
 	// The first message in the form is the one a screen reader announces.
 	const kondig = () => {
@@ -89,7 +118,7 @@ export function zetFormulier(form: HTMLFormElement, meldingen: Record<string, st
 		}
 		p.textContent = tekst;
 		deel.classList.add("fout");
-		for (const v of radioGroep(veld)) {
+		for (const v of groepVan(veld)) {
 			v.setAttribute("aria-invalid", "true");
 			v.setAttribute("aria-describedby", [v.dataset.hulp, id].filter(Boolean).join(" "));
 		}
@@ -97,18 +126,33 @@ export function zetFormulier(form: HTMLFormElement, meldingen: Record<string, st
 	const wis = (veld: Invoer) => {
 		document.getElementById(foutId(veld))?.remove();
 		deelVan(veld)?.classList.remove("fout");
-		for (const v of radioGroep(veld)) {
+		for (const v of groepVan(veld)) {
 			v.removeAttribute("aria-invalid");
 			if (v.dataset.hulp) v.setAttribute("aria-describedby", v.dataset.hulp);
 			else v.removeAttribute("aria-describedby");
 		}
 	};
-	// A choice of tiles is one field: its message sits on one dot, the choice on another.
-	const radioGroep = (veld: Invoer): Invoer[] =>
-		veld instanceof HTMLInputElement && veld.type === "radio" ? invoer().filter((v) => v.name === veld.name) : [veld];
+	// A choice of tiles is one field: its message sits on one dot, the choice on another. The boxes of a date are one
+	// field too.
+	const groepVan = (veld: Invoer): Invoer[] =>
+		veld instanceof HTMLInputElement && (veld.type === "radio" || datumVan(veld))
+			? invoer().filter((v) => naamVan(v) === naamVan(veld))
+			: [veld];
 
-	const keur = (veld: Invoer) => {
-		for (const v of radioGroep(veld)) v.setCustomValidity("");
+	// A field with a message checks itself again. A date that is still wrong only takes its new message once the
+	// visitor leaves a box, so it does not change while they type.
+	const keur = (veld: Invoer, verlaten = false) => {
+		const vak = datumVan(veld);
+		if (vak) {
+			const tekst = keurDatum(vak);
+			const eerste = groepVan(veld).find((v) => v.validationMessage);
+			if (!tekst) {
+				wis(veld);
+				kondig();
+			} else if (verlaten && eerste) toon(eerste, tekst);
+			return;
+		}
+		for (const v of groepVan(veld)) v.setCustomValidity("");
 		if (veld.validity.valid) {
 			wis(veld);
 			kondig();
@@ -130,18 +174,20 @@ export function zetFormulier(form: HTMLFormElement, meldingen: Record<string, st
 	);
 	form.addEventListener("input", (e) => {
 		const veld = e.target as Invoer;
-		if (!veld.name) return;
+		if (!naamVan(veld)) return;
 		terug();
+		const vak = datumVan(veld);
 		if (deelVan(veld)?.classList.contains("fout")) keur(veld);
-		else for (const v of radioGroep(veld)) v.setCustomValidity("");
+		else if (vak) keurDatum(vak);
+		else for (const v of groepVan(veld)) v.setCustomValidity("");
 	});
 	form.addEventListener("change", (e) => {
 		const veld = e.target as Invoer;
-		if (veld.name && deelVan(veld)?.classList.contains("fout")) keur(veld);
+		if (naamVan(veld) && deelVan(veld)?.classList.contains("fout")) keur(veld);
 	});
 	form.addEventListener("focusout", (e) => {
 		const veld = e.target as Invoer;
-		if (veld.name && deelVan(veld)?.classList.contains("fout")) keur(veld);
+		if (naamVan(veld) && deelVan(veld)?.classList.contains("fout")) keur(veld, true);
 	});
 
 	// The button turns a ring while the form goes.
@@ -175,6 +221,8 @@ export function zetFormulier(form: HTMLFormElement, meldingen: Record<string, st
 		form.classList.remove("verstuurd");
 		form.reset();
 		for (const v of invoer()) wis(v);
+		// A reset leaves a hidden field as the script wrote it, so each date writes itself again.
+		for (const vak of datums) keurDatum(vak);
 		// A token that did not come while the form was hidden gets a fresh challenge now the form shows again.
 		if (!token) vernieuw();
 		form.querySelector<HTMLElement>(".formulier-stip, .formulier-invoer")?.focus();
@@ -282,12 +330,12 @@ export function zetFormulier(form: HTMLFormElement, meldingen: Record<string, st
 			// A field the plugin refuses gets its own message; anything else is one line below the button.
 			const velden = (antwoord.errors ?? []).flatMap((f) =>
 				invoer()
-					.filter((v) => v.name === f.field)
+					.filter((v) => naamVan(v) === f.field)
 					.slice(0, 1),
 			);
-			if (!velden.length || velden.some((v) => !meldingen[v.name])) throw new Error("onbekende fout");
+			if (!velden.length || velden.some((v) => !meldingen[naamVan(v)])) throw new Error("onbekende fout");
 			zetKnop(false);
-			for (const v of velden) toon(v, meldingen[v.name]);
+			for (const v of velden) toon(v, meldingen[naamVan(v)]);
 			kondig();
 		} catch {
 			mis();
