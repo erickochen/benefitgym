@@ -61,6 +61,17 @@
 	grid-auto-rows: 1fr;
 }
 
+/* A date: its three boxes side by side, each with its label above it. */
+.formulier-delen {
+	clear: both;
+	display: flex;
+}
+
+.formulier-deel {
+	display: flex;
+	flex-direction: column;
+}
+
 .formulier-tegel {
 	display: flex;
 	align-items: center;
@@ -158,8 +169,10 @@
 	margin-top: var(--fout-boven);
 }
 
-/* A field with a message turns its border orange, a choice its tiles; a chosen tile below still wins. */
-.formulier-veld.fout {
+/* A field with a message turns its border orange, a date its boxes, a choice its tiles; a chosen tile below still
+   wins. */
+.formulier-veld.fout,
+.formulier-datum.fout {
 	--veld-rand: var(--focus);
 }
 

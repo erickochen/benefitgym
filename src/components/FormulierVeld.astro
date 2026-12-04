@@ -1,6 +1,8 @@
 ---
 // One part of a form: a pair of half fields, one field with its label or a choice as tiles. A radio field named
-// datum or groep takes its tiles from a collection; any other choice takes them from its own options.
+// datum or groep takes its tiles from a collection; any other choice takes them from its own options. A date field
+// is three boxes for day, month and year, which the page script writes into one hidden field.
+import { DELEN, TEKENS } from "../datum";
 import { DATUM, GROEP, type Veld } from "../formulier";
 import { type FormulierLayout, maat, stipStijl, tegelStijl, type VeldVak } from "../layout";
 import data from "../layout/algemeen/formulier.json";
@@ -26,13 +28,18 @@ const INVULLEN: Record<string, string> = {
 	telefoon: "tel",
 };
 // The field types that are one input element.
-const INVOER = ["text", "email", "tel", "url", "number", "date", "file"] as const;
+const INVOER = ["text", "email", "tel", "url", "number", "file"] as const;
 
 const { velden, slug, datums, groepen, sport, geenData } = Astro.props;
 const v = data as FormulierLayout;
 // The border color goes through a variable, so a field with a message can turn it orange.
 const vak = (doos: VeldVak & { h?: number }) =>
 	`${doos.h ? `height:${maat(doos.h)};` : ""}padding:${doos.padding.map(maat).join(" ")};border:${maat(doos.rand)} solid var(--veld-rand, ${doos.randKleur});border-radius:${maat(doos.radius)};background:${doos.vulling}`;
+// A box of a date is as wide as its longest value plus room for the caret, inside its padding and border.
+const CARET = 1;
+const [, RECHTS, , LINKS] = v.invoer.padding;
+const deelVak = (tekens: number) =>
+	`${vak(v.invoer)};width:calc(${tekens + CARET}ch + ${maat(RECHTS + LINKS + 2 * v.invoer.rand)})`;
 const tegel = (hoogte: number) => tegelStijl(v, hoogte);
 const stip = stipStijl(v);
 const gat = (waarde: number) => `gap:${maat(waarde)}`;
@@ -193,6 +200,46 @@ const voorwaarde = veld.condition ? JSON.stringify(veld.condition) : undefined;
 	</div>
 ) : soort === "hidden" ? (
 	<input type="hidden" name={veld.name} value={veld.defaultValue} />
+) : soort === "date" ? (
+	<fieldset
+		class="formulier-keuze formulier-datum"
+		data-condition={voorwaarde}
+		data-verplicht={veld.required ? "" : undefined}
+	>
+		<legend class={`s-${v.label}`} style={kop}>
+			{label}
+		</legend>
+		<div class="formulier-delen" style={gat(v.naast)}>
+			{DELEN.map((deel) => (
+				<div class="formulier-deel" style={gat(v.labelGat)}>
+					<label for={`${id}-${deel}`} class={`s-${v.klein}`}>
+						{FORMULIER[deel]}
+					</label>
+					{/* Typed, not picked: the number pad on a phone, no autofill, since the date is not the visitor's own. */}
+					<input
+						class={`formulier-invoer s-${v.invoer.stijl}`}
+						style={deelVak(TEKENS[deel])}
+						id={`${id}-${deel}`}
+						type="text"
+						inputmode="numeric"
+						autocomplete="off"
+						spellcheck="false"
+						aria-required={veld.required ? "true" : undefined}
+						aria-describedby={hulp}
+						data-hulp={hulp}
+						data-datum={veld.name}
+						data-deel={deel}
+					/>
+				</div>
+			))}
+		</div>
+		<input type="hidden" name={veld.name} />
+		{hulp && (
+			<p id={hulp} class={`s-${v.klein}`} style={uitleg}>
+				{veld.helpText}
+			</p>
+		)}
+	</fieldset>
 ) : (
 	<div class="formulier-veld" style={gat(v.labelGat)} data-condition={voorwaarde}>
 		<label for={id} class={`s-${v.label}`}>
