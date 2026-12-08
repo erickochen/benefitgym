@@ -101,7 +101,8 @@ async function graaf(site: string, page: PublicPageContext, g: GegevensData) {
 				"@type": "WebSite",
 				"@id": `${site}/#website`,
 				name: settings.title,
-				alternateName: g.andere_naam,
+				// Google weighs this name when unsure of the site name; it recommends the domain in lowercase.
+				alternateName: new URL(site).hostname,
 				url: `${site}/`,
 				publisher: { "@id": gym },
 			},
