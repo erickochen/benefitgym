@@ -59,8 +59,37 @@ const PAGINAS = PAGINA_COLLECTIES;
 const LIJSTEN = ["reviews", "vragen", "groepen", "cursusdata", "vakanties", "gegevens"];
 const regel = (...tags) => ({ maxAge: VIJF_MINUTEN, swr: DAG, tags: [...tags, ALLES] });
 
+// The hosts a page loads a script from: Tag Manager after consent, Turnstile on a form plus the schedule of SportBit.
+const SCRIPT_HOSTS = [
+	"https://www.googletagmanager.com",
+	"https://challenges.cloudflare.com",
+	"https://elitebenefitgym.sportbitapp.nl",
+];
+
 export default defineConfig({
 	output: "server",
+	// Scripts run from this site, by hash or from the hosts above. Images, frames plus requests stay open to any
+	// HTTPS host, so content from the panel keeps working.
+	security: {
+		csp: {
+			directives: [
+				"default-src 'self'",
+				"img-src 'self' https: data: blob:",
+				"media-src 'self' https: blob:",
+				"font-src 'self' https: data:",
+				"connect-src 'self' https:",
+				"frame-src 'self' https:",
+				"object-src 'none'",
+				"base-uri 'self'",
+				"form-action 'self'",
+				"frame-ancestors 'self'",
+			],
+			scriptDirective: { resources: ["'self'", ...SCRIPT_HOSTS] },
+			// Inline styles stay allowed: the layout sets its sizes in style attributes and SportBit adds a style
+			// element of its own.
+			styleDirective: { resources: ["'self'", "https:", "'unsafe-inline'"] },
+		},
+	},
 	adapter: cloudflare(),
 	// Pages are cached at the edge in the Workers Cache. Every public route has a rule; the routes under /_emdash/ stay
 	// out. The key file of IndexNow opts out in its own route, so a 404 from before its key is set never lingers.
@@ -90,6 +119,8 @@ export default defineConfig({
 			migrations: { runtime: "check", dev: "auto" },
 			// Public HTML is the same for everyone; an editor gets an Edit button that opens the page fresh.
 			toolbar: "client",
+			// Around EmDash, where a page is whole: the policy of the page is finished there.
+			middleware: { outer: "./src/buiten.ts" },
 			admin: {
 				// The language picker offers Dutch plus the English fallback instead of every language EmDash ships.
 				locales: ["nl"],
