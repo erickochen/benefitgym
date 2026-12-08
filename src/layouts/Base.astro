@@ -8,6 +8,7 @@ import Beeld from "../components/Beeld.astro";
 import Toestemming from "../components/Toestemming.astro";
 import Contact from "../components/Contact.astro";
 import { contactRijen, GEGEVENS_SLUG, type GegevensData } from "../gegevens";
+import { meldScript } from "../csp";
 import type { StrookInKolom } from "../layout";
 import { staticUrl as leesStaticUrl } from "../static";
 import { gtmSrc, kopScript, meldingVan, tagManagerId, WIDGET_AREA } from "../toestemming";
@@ -83,6 +84,9 @@ const feiten = gegevens.entry?.data as GegevensData | undefined;
 const tagManager = tagManagerId(feiten?.tag_manager);
 const melding = tagManager ? meldingVan(cookies.data?.widgets) : null;
 const gtm = tagManager && melding ? gtmSrc(tagManager) : null;
+// The inline script of the head, reported for the policy of the page.
+const kop = gtm ? kopScript(gtm) : null;
+if (kop) meldScript(Astro.locals, kop);
 // The contact card shows once Gegevens names someone plus a way to reach the gym; the bare page leaves it out.
 const contact = !kaal && feiten?.contact_naam?.trim() && contactRijen(feiten).length ? gegevens.entry : undefined;
 
@@ -106,7 +110,7 @@ const pageCtx = createPublicPageContext({
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		{/* Consent Mode v2 as high in the head as Google asks; Tag Manager only follows a stored choice that allows it. */}
-		{gtm && <script is:inline set:html={kopScript(gtm)} />}
+		{kop && <script is:inline set:html={kop} />}
 		<title>{title}</title>
 		<EmDashHead page={pageCtx} />
 		{PRELOAD.map((file) => (

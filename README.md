@@ -56,11 +56,15 @@ EmDash supplies the sitemap, robots.txt and Open Graph tags. On top of that the 
 
 The Worker entry wraps the one from EmDash. It serves the markdown, lets browsers keep media for an hour and keeps a failed render out of the edge cache. Every public route has a cache rule with tags, so a publish purges the pages that read what changed.
 
+### The content security policy
+
+Astro sends a policy with every public page: scripts run from the site itself, by hash or from the three hosts the site loads one from. EmDash adds its Edit button after a page has rendered, so `src/buiten.ts` runs as the outer middleware of EmDash and finishes the policy on the whole page. A signed-in editor gets a wider policy for the toolbar. The admin keeps the policy of EmDash.
+
 ## Where things are
 
 | Path | Role |
 | --- | --- |
-| `astro.config.mjs` | EmDash, plugins and cache rules |
+| `astro.config.mjs` | EmDash, plugins, cache rules and the policy |
 | `wrangler.jsonc` | Worker, bindings and domain |
 | `seed/seed.json` | The content model, without content |
 | `src/components/` | The theme: sections, fields and the parts built in code |
@@ -70,6 +74,7 @@ The Worker entry wraps the one from EmDash. It serves the markdown, lets browser
 | `src/plugins/` | The native plugins and their admin screens |
 | `src/pages/` | Routes, including `llms.txt` |
 | `src/worker.ts` | The Worker entry |
+| `src/buiten.ts` | The outer middleware, which finishes the policy of a page |
 
 File names and identifiers are Dutch, like the site. Comments are English.
 

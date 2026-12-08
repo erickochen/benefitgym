@@ -2,6 +2,7 @@
 // The schedule of SportBit: the loading line above the box SportBit fills, its CSS plus the line a screen reader hears
 // after a week change. The script loads SportBit with the address plus the schedule id of the block.
 import type { PraktischInhoudLesroosterBlock } from "../../../emdash-env";
+import { meldHandlers } from "../../csp";
 import type { PraktischRegels } from "../../layout";
 import data from "../../layout/algemeen/praktisch.json";
 import { HOUDER, LESROOSTER_CSS, MELDING, STAND, VAK } from "../../lesrooster";
@@ -13,6 +14,8 @@ interface Props {
 
 const regels = data as PraktischRegels;
 const { value } = Astro.props;
+// SportBit opens a lesson from an onclick attribute, which the policy of this page has to allow.
+meldHandlers(Astro.locals);
 ---
 
 <div class="praktisch-blok praktisch-kolom">
