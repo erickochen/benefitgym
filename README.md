@@ -92,4 +92,4 @@ The site runs at http://localhost:4321 and loads the model into a local database
 
 ## Deploying
 
-A merge to `main` deploys through Workers Builds. By hand: `pnpm wrangler login`, then `pnpm run deploy`. The encryption key is a secret, set with `pnpm wrangler secret put EMDASH_ENCRYPTION_KEY`. `INDEXNOW_KEY`, 32 hex characters, is set the same way and turns on IndexNow on the production host. A release that brings database migrations answers 503 until `emdash migrate` has run.
+A merge to `main` deploys through Workers Builds. Every pull request first runs the type check, the Prettier check and the build in `.github/workflows/check.yml`. The branch rules on `main` wait for that job. By hand: `pnpm wrangler login`, then `pnpm run deploy`. The encryption key is a secret, set with `pnpm wrangler secret put EMDASH_ENCRYPTION_KEY`. `INDEXNOW_KEY`, 32 hex characters, is set the same way and turns on IndexNow on the production host. A release that brings database migrations answers 503 until `emdash migrate` has run.
