@@ -58,7 +58,7 @@ The Worker entry wraps the one from EmDash. It serves the markdown, lets browser
 
 ### The content security policy
 
-Astro sends a policy with every public page: scripts run from the site itself, by hash or from the three hosts the site loads one from. EmDash adds its Edit button after a page has rendered, so `src/buiten.ts` runs as the outer middleware of EmDash and finishes the policy on the whole page. A signed-in editor gets a wider policy for the toolbar. The admin keeps the policy of EmDash.
+Astro sends a policy with every public page: scripts run from the site itself, by hash or from the three hosts the site loads one from. Astro writes that header before a page has rendered, so `src/buiten.ts` runs as the outer middleware of EmDash and adds the inline scripts a component reports during the render. EmDash reports the hashes of its toolbar to Astro itself, so a signed-in editor gets the same policy as a visitor. The admin keeps the policy of EmDash.
 
 ## Where things are
 
