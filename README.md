@@ -65,7 +65,7 @@ Astro sends a policy with every public page: scripts run from the site itself, b
 | Path | Role |
 | --- | --- |
 | `astro.config.mjs` | EmDash, plugins, cache rules and the policy |
-| `wrangler.jsonc` | Worker, bindings and domain |
+| `cloudflare.config.ts` | Worker, bindings and domain |
 | `seed/seed.json` | The content model, without content |
 | `src/components/` | The theme: sections, fields and the parts built in code |
 | `src/layout/` | Generated per page: place, size and style of every field |
@@ -88,8 +88,8 @@ pnpm dev
 
 The site runs at http://localhost:4321 and loads the model into a local database on the first request. `/_emdash/api/setup/dev-bypass?content=0` creates a local admin and `/_emdash/api/auth/dev-bypass` signs you in. Fonts and artwork come from `STATIC_URL`: set it in `.dev.vars` to a local server for `fonts/` and `tekeningen/<slug>/`, with a CORS header for the fonts.
 
-`pnpm typecheck` runs `astro check`. `pnpm format` runs Prettier.
+The local database, media and cache live in `.cloudflare/state`. `pnpm build` writes the Worker to `.cloudflare/output` and `pnpm preview` serves that build locally, with fonts and artwork from the production host. `pnpm typecheck` runs `astro check`. `pnpm format` runs Prettier.
 
 ## Deploying
 
-A merge to `main` deploys through Workers Builds. Every pull request first runs the type check, the Prettier check and the build in `.github/workflows/check.yml`. The branch rules on `main` wait for that job. By hand: `pnpm wrangler login`, then `pnpm run deploy`. The encryption key is a secret, set with `pnpm wrangler secret put EMDASH_ENCRYPTION_KEY`. `INDEXNOW_KEY`, 32 hex characters, is set the same way and turns on IndexNow on the production host. A release that brings database migrations answers 503 until `emdash migrate` has run.
+A merge to `main` deploys through Workers Builds. Every pull request first runs the type check, the Prettier check and the build in `.github/workflows/check.yml`. The branch rules on `main` wait for that job. Workers Builds runs `pnpm run build`, then `pnpm exec cf deploy --prebuilt`. By hand: `pnpm exec cf auth login`, then `pnpm run deploy`. A deploy keeps the secrets the Worker already has. The encryption key is a secret, set with `pnpm wrangler secret put EMDASH_ENCRYPTION_KEY --name benefitgym`. `INDEXNOW_KEY`, 32 hex characters, is set the same way and turns on IndexNow on the production host. A deploy stops while the Worker lacks it. A release that brings database migrations answers 503 until `emdash migrate` has run.
