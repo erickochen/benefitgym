@@ -5,7 +5,6 @@ export const KOP = "Content-Security-Policy";
 const SCRIPTS = "script-src";
 const ALGORITME = "SHA-256";
 const INLINE = "'unsafe-inline'";
-const HASH = /^'sha(256|384|512)-/;
 
 /** Reports the text of an inline script of this render. */
 export function meldScript(locals: App.Locals, tekst: string): void {
@@ -50,11 +49,3 @@ export function metBronnen(kop: string, extra: Record<string, string[]>): string
 
 /** The policy with every script of this site allowed, hashed or extra. */
 export const metScripts = (kop: string, hashes: string[]) => metBronnen(kop, { [SCRIPTS]: hashes });
-
-/** The policy with inline scripts allowed. A browser ignores that next to a hash, so the hashes go. */
-export function metInline(kop: string): string {
-	const beleid = lees(kop);
-	const waarden = (beleid.get(SCRIPTS) ?? []).filter((waarde) => !HASH.test(waarde));
-	beleid.set(SCRIPTS, [...new Set([...waarden, INLINE])]);
-	return schrijf(beleid);
-}
