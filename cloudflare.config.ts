@@ -8,7 +8,7 @@ const STATIC = "https://static.benefitgym.nl";
 export default defineConfig(({ mode }) => ({
 	worker: {
 		name: "benefitgym",
-		compatibilityDate: "2026-02-24",
+		compatibilityDate: "2026-12-10",
 		compatibilityFlags: ["nodejs_compat"],
 		entrypoint: "./src/worker.ts",
 		// The site only answers on its custom domain. A deploy makes the attached custom domains match this list.
